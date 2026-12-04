@@ -4,6 +4,8 @@ Studieapp för Cherie med en interaktiv karta över hästens nervsystem, 19 steg
 
 Under **Öva** kan du hitta områden på hästen, sätta signalsteg i rätt ordning, repetera begrepp med minneskort och jämföra nerver och strukturer. Minneskorten sparar repetitionsdatum på enheten.
 
+**Fördjupning i anatomi** kopplar nerver till muskler och rörelser, visar ryggmärgen i ett interaktivt tvärsnitt och låter dig öva på landmärken på ett hästfoto. Fördjupningen utgår från de offentliga beskrivningarna av anatomi och Neurologi 1. [Campus Nyköpings equiterapeututbildning](https://www.campusnykoping.se/yrkeshogskola/equiterapeut/)
+
 [Öppna Hov & Hjärna](https://soms666.github.io/nervsystemet/)
 
 ## Öppna som app på mobilen
@@ -25,6 +27,8 @@ Med appen öppen i Playwright CLI testar `playwright-cli run-code --filename tes
 
 `playwright-cli run-code --filename tests/practice.browser.js` testar övningarnas mobilflöden, rättning, minneskortens sparade repetition och layouten vid flera skärmbredder.
 
+`playwright-cli run-code --filename tests/anatomy.browser.js` testar de tre fördjupningarna på mobil- och datorbredd.
+
 GitHub Pages publicerar repots rot från `main`.
 
 ## Källor till kartan och övningarna
@@ -33,3 +37,5 @@ GitHub Pages publicerar repots rot från `main`.
 - Kranialnerver, framben och bakben. [University of Minnesota, huvud](https://pressbooks.umn.edu/largeanimalanatomy/chapter/neck-head/), [framben](https://pressbooks.umn.edu/largeanimalanatomy/chapter/thoracic-limb-forelimb/), [bakben](https://pressbooks.umn.edu/largeanimalanatomy/chapter/pelvic-limb/)
 - Nervvävnad, myelin och proprioception. [OpenStax, Nervous Tissue](https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue), [University of Minnesota, Overview of Somatosensation](https://pressbooks.umn.edu/sensationandperception/chapter/overview-of-somatosensation/)
 - Reflexer, sensorik och autonom reglering i **Följ signalen**. [OpenStax, Motor Responses](https://openstax.org/books/anatomy-and-physiology/pages/14-3-motor-responses), [Central Processing](https://openstax.org/books/anatomy-and-physiology/pages/14-2-central-processing), [Autonomic Reflexes](https://openstax.org/books/anatomy-and-physiology-2e/pages/15-2-autonomic-reflexes-and-homeostasis)
+- Ryggmärgens tvärsnitt, nervrötter och hästens halssegment. [OpenStax, The Central Nervous System](https://openstax.org/books/anatomy-and-physiology/pages/13-2-the-central-nervous-system), [Veterinary Anatomy of Domestic Animals](https://shop.thieme.de/api/media-proxy?url=https%3A%2F%2Fnginx%2Fmedia%2F5f%2F74%2F43%2F1653309199%2F9783132429345_musterseite.pdf#page=5)
+- Anatomiska landmärken och förhållandet till rörelseapparaten. [University of Minnesota, frambenets landmärken](https://open.lib.umn.edu/largeanimalsurgery/chapter/palpation-anatomy/), [bakbenets anatomi](https://open.lib.umn.edu/largeanimalanatomy/chapter/pelvic-limb/). Helkroppsfoto av Karlyne. Originalfilen visas med närbilder i appen. [Avenger – Westphalian horse](https://commons.wikimedia.org/wiki/File:Avenger_-_Westphalian_horse.jpg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)

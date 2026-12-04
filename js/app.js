@@ -448,5 +448,6 @@
   renderQuizHome();
   renderGlossary();
   window.mountPractice({ focusInView, shuffle, openRegion });
+  window.mountAnatomy({ focusInView, shuffle, openRegion });
   showPanel(location.hash.slice(1), false);
 })();

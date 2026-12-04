@@ -5,6 +5,7 @@ require("../js/horse.js");
 require("../js/data.js");
 require("../js/quizzes.js");
 require("../js/practice-data.js");
+require("../js/anatomy-data.js");
 
 const { NERVDATA: data, HORSE_SVG: horse } = window;
 const regionIds = data.regions.map(({ id }) => id);
@@ -46,6 +47,29 @@ for (const pair of data.practice.comparisons) {
   assert.ok(pair.question.trim() && pair.answer.trim(), pair.title);
 }
 
+const { innervation, cordParts, cordQuestions, landmarks, landmarkCrops } = data.anatomy;
+const muscles = new Set();
+for (const row of innervation) {
+  assert.ok(regionIds.includes(row.region) && row.nerve && row.muscle && row.movement, row.nerve);
+  assert.ok(!muscles.has(row.muscle), `Duplicerad muskel i övningen: ${row.muscle}`);
+  muscles.add(row.muscle);
+  const otherNerves = innervation.filter((item) => item.group === row.group && item.nerve !== row.nerve);
+  assert.ok(new Set(otherNerves.map(({ nerve }) => nerve)).size >= 2, row.nerve);
+}
+
+const cordIds = new Set(cordParts.map(({ id }) => id));
+assert.equal(cordIds.size, cordParts.length);
+for (const part of cordParts) assert.ok(part.name && part.explanation);
+for (const { question, answer } of cordQuestions) assert.ok(question && cordIds.has(answer));
+
+assert.equal(new Set(landmarks.map(({ id }) => id)).size, landmarks.length);
+for (const point of landmarks) {
+  const [left, top, width, height] = landmarkCrops[point.group].viewBox;
+  assert.ok(point.x > left && point.x < left + width && point.y > top && point.y < top + height, point.name);
+  assert.ok(landmarks.filter((item) => item.group === point.group).length >= 3, point.name);
+  assert.ok(point.prompt && point.answer, point.name);
+}
+
 assert.equal(data.quizzes.length, 4);
 assert.equal(new Set(data.quizzes.map(({ id }) => id)).size, data.quizzes.length);
 const seenQuestions = new Set();
@@ -69,4 +93,4 @@ for (const { id, questions } of data.quizzes) {
   }
 }
 
-console.log(`${regionIds.length} kartområden, ${seenQuestions.size} quizfrågor och övningsinnehållet validerade.`);
+console.log(`${regionIds.length} kartområden, ${seenQuestions.size} quizfrågor och anatomifördjupningen validerade.`);

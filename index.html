@@ -54,7 +54,7 @@
     <main>
       <section id="hero" data-panel="hero" aria-labelledby="homeTitle">
         <div class="hero">
-          <img class="hero-photo" src="img/horse-editorial.jpg" alt="" width="1152" height="864" fetchpriority="high" />
+          <img class="hero-photo" src="img/horse-editorial.jpg" alt="" width="1448" height="1086" fetchpriority="high" />
           <div class="hero-scrim"></div>
           <div class="hero-inner shell">
             <p class="eyebrow">Hästanatomi för Cherie</p>
@@ -148,6 +148,24 @@
           <h2 id="practiceTitle" tabindex="-1">Öva</h2>
           <p>Träna på placering, nervbanor och begrepp.</p>
         </header>
+        <section class="study-block" aria-labelledby="anatomyStudyTitle">
+          <h3 id="anatomyStudyTitle">Fördjupning i anatomi</h3>
+          <div class="anatomy-grid">
+            <button type="button" class="study-link" data-nav="innervation">
+              <strong>Nerv, muskel och rörelse <span aria-hidden="true">↗</span></strong>
+              <span>Koppla nerver i bog, fram- och bakben till musklernas arbete.</span>
+            </button>
+            <button type="button" class="study-link" data-nav="ryggmarg">
+              <strong>Ryggmärg i tvärsnitt <span aria-hidden="true">↗</span></strong>
+              <span>Utforska nervrötter, grå och vit substans samt hästens halssegment.</span>
+            </button>
+            <button type="button" class="study-link" data-nav="landmarken">
+              <strong>Anatomiska landmärken <span aria-hidden="true">↗</span></strong>
+              <span>Peka ut strukturer på ett foto och beskriv vad de gör.</span>
+            </button>
+          </div>
+        </section>
+        <h3 class="study-block-heading">Repetition</h3>
         <div class="quiz-picker">
           <button type="button" class="quiz-pick" data-nav="hitta">
             <strong>Hitta på hästen <span aria-hidden="true">↗</span></strong>
@@ -170,6 +188,50 @@
             <small id="comparisonCount"></small>
           </button>
         </div>
+      </section>
+
+      <section id="innervation" class="shell page reading-width" data-panel="innervation" data-nav-group="ova" aria-labelledby="innervationTitle" hidden>
+        <header class="page-heading">
+          <button type="button" class="back-link" data-nav="ova">← Alla övningar</button>
+          <h2 id="innervationTitle" tabindex="-1">Nerv, muskel och rörelse</h2>
+          <p>Studera vilken nerv som försörjer muskeln och vilken rörelse muskeln bidrar till.</p>
+        </header>
+        <div id="innervationExercise"></div>
+      </section>
+
+      <section id="ryggmarg" class="shell page reading-width" data-panel="ryggmarg" data-nav-group="ova" aria-labelledby="cordTitle" hidden>
+        <header class="page-heading">
+          <button type="button" class="back-link" data-nav="ova">← Alla övningar</button>
+          <h2 id="cordTitle" tabindex="-1">Ryggmärg i tvärsnitt</h2>
+          <p>Välj en del i bilden eller i listan. Följ känsel in mot ryggmärgen och motorik ut mot musklerna.</p>
+        </header>
+        <div class="quiz-card surface" id="cordExercise"></div>
+        <section class="surface comparison-card cord-segments" aria-labelledby="cervicalTitle">
+          <h3 id="cervicalTitle">Sju halskotor, åtta par halsnerver</h3>
+          <p>Halsnerverna heter C1–C8. C8 lämnar kotkanalen mellan den sista halskotan, C7, och den första bröstkotan, T1.</p>
+          <div class="segment-strip" aria-label="C8 mellan kotnivå C7 och T1">
+            <span>Halskota <strong>C7</strong></span>
+            <span>Halsnerv <strong>C8</strong></span>
+            <span>Bröstkota <strong>T1</strong></span>
+          </div>
+          <details class="practice-disclosure">
+            <summary>Är ett ryggmärgssegment och en kota samma struktur?</summary>
+            <p>Ett ryggmärgssegment är den del av ryggmärgen som hör ihop med ett par spinalnerver. En kota är ett ben i kotpelaren. Längre bak kan nervrötter färdas en bit i kotkanalen innan de lämnar den.</p>
+          </details>
+        </section>
+      </section>
+
+      <section id="landmarken" class="shell page quiz-layout" data-panel="landmarken" data-nav-group="ova" aria-labelledby="landmarksTitle" hidden>
+        <header class="page-heading">
+          <button type="button" class="back-link" data-nav="ova">← Alla övningar</button>
+          <h2 id="landmarksTitle" tabindex="-1">Anatomiska landmärken</h2>
+          <p>Öva på att känna igen strukturer till den praktiska undervisningen på häst.</p>
+        </header>
+        <div class="quiz-card surface" id="landmarkExercise"></div>
+        <p class="photo-credit">Foto av Karlyne.
+          <a href="https://commons.wikimedia.org/wiki/File:Avenger_-_Westphalian_horse.jpg">Avenger – Westphalian horse</a> ·
+          <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>
+        </p>
       </section>
 
       <section id="hitta" class="shell page quiz-layout" data-panel="hitta" data-nav-group="ova" aria-labelledby="findTitle" hidden>
@@ -253,6 +315,8 @@
     <script src="js/quizzes.js"></script>
     <script src="js/practice-data.js"></script>
     <script src="js/practice.js"></script>
+    <script src="js/anatomy-data.js"></script>
+    <script src="js/anatomy.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>

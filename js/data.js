@@ -158,7 +158,7 @@ window.NERVDATA = {
         },
       ],
       learn: [
-        "Antalet spinalnervspar följer kotpelarens segmentering.",
+        "Hästen har åtta par halsnerver och sju halskotor. C8 lämnar kotkanalen mellan C7 och T1.",
         "Dermatom = hudområde som en viss spinalnerv försörjer — användbart vid neurologisk undersökning.",
         "Klämda nerver i halsen kan påverka frambenen; i ländryggen mer bakbenen.",
       ],
