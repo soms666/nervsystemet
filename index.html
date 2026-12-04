@@ -2,213 +2,181 @@
 <html lang="sv">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" media="(max-width: 640px), (pointer: coarse) and (max-height: 540px)" content="#192f25" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Hov &amp; Hjärna" />
+    <meta name="description" content="Studera hästens nervsystem med anatomikarta, guidad tur, quiz och ordlista. Gjort för Cherie." />
     <title>Hov &amp; Hjärna — för Cherie</title>
-    <meta
-      name="description"
-      content="Lär dig hästens nervsystem interaktivt: var nerverna sitter, hur de fungerar, guidad tur och quiz. Gjort för Cherie."
-    />
+    <link rel="icon" href="img/app-icon-192.png" />
+    <link rel="apple-touch-icon" href="img/app-icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <div class="bg-glow" aria-hidden="true"></div>
-    <div class="bg-grain" aria-hidden="true"></div>
-
     <header class="topbar">
-      <a class="brand" href="#hero" data-nav="hero">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-text">
-          <strong>Hov &amp; Hjärna</strong>
-          <em>För Cherie</em>
-        </span>
-      </a>
-      <nav class="nav" aria-label="Huvudmeny">
-        <button type="button" data-nav="explore" class="is-active">Utforska</button>
-        <button type="button" data-nav="tour">Guidad tur</button>
-        <button type="button" data-nav="quiz">Quiz</button>
-        <button type="button" data-nav="glossary">Ordlista</button>
-      </nav>
-      <button type="button" class="nav-toggle" aria-label="Öppna meny" aria-expanded="false">
-        <span></span><span></span>
-      </button>
+      <div class="topbar-inner">
+        <a class="brand" href="#hero" data-nav="hero">
+          <span class="brand-mark" aria-hidden="true">H</span>
+          <span class="brand-text"><strong>Hov &amp; Hjärna</strong><small>För Cherie</small></span>
+        </a>
+        <nav class="nav" aria-label="Huvudmeny">
+          <button type="button" data-nav="explore">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+            Utforska
+          </button>
+          <button type="button" data-nav="tour">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h8a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h8"/></svg>
+            Guidad tur
+          </button>
+          <button type="button" data-nav="quiz">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+            Quiz
+          </button>
+          <button type="button" data-nav="glossary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14m0-14C9 4 5 4 3 5v13c3-1 6-1 9 2 3-3 6-3 9-2V5c-2-1-6-1-9 1Z"/></svg>
+            Ordlista
+          </button>
+        </nav>
+      </div>
     </header>
 
     <main>
-      <!-- HERO -->
-      <section id="hero" class="hero panel is-active" data-panel="hero">
-        <div class="hero-media" aria-hidden="true">
-          <img
-            class="hero-photo"
-            src="img/horse-editorial.jpg"
-            alt=""
-            width="1376"
-            height="768"
-          />
+      <section id="hero" data-panel="hero" aria-labelledby="homeTitle">
+        <div class="hero">
+          <img class="hero-photo" src="img/horse-editorial.jpg" alt="" width="1152" height="864" fetchpriority="high" />
           <div class="hero-scrim"></div>
-        </div>
-        <div class="hero-copy">
-          <p class="eyebrow">Till Cherie · anatomi &amp; nervsystem</p>
-          <h1>
-            <span class="brand-hero">Hov &amp; Hjärna</span>
-            <span class="hero-line">Hästens nervsystem — synligt och begripligt</span>
-          </h1>
-          <p class="lede">
-            En lugn studieyta för equiterapeut: anatomikarta, nervbanor, guidad tur
-            och fyra quiz.
-          </p>
-          <div class="hero-actions">
-            <button type="button" class="btn btn-primary" data-nav="explore">
-              Börja utforska
-            </button>
-            <button type="button" class="btn btn-ghost" data-nav="tour">
-              Starta guidad tur
-            </button>
+          <div class="hero-inner shell">
+            <p class="eyebrow">Hästanatomi för Cherie</p>
+            <h1 id="homeTitle" tabindex="-1">Hästens<br />nervsystem</h1>
+            <p class="lede">Följ nervbanorna och lär dig hur hästen känner, rör sig och håller balansen.</p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-nav="explore">Utforska kartan <span aria-hidden="true">↗</span></button>
+              <button type="button" class="btn btn-ghost" data-nav="tour">Starta guidad tur</button>
+            </div>
           </div>
         </div>
+        <section class="study shell" aria-labelledby="studyTitle">
+          <h2 id="studyTitle">Välj hur du vill plugga</h2>
+          <div class="study-grid">
+            <button type="button" class="study-link" data-nav="explore">
+              <strong>Anatomikartan <span aria-hidden="true">↗</span></strong>
+              <span>Se var nerverna sitter och vart signalerna går.</span>
+            </button>
+            <button type="button" class="study-link" data-nav="quiz">
+              <strong>Quiz <span aria-hidden="true">↗</span></strong>
+              <span>Testa dina kunskaper och repetera det du missar.</span>
+            </button>
+            <button type="button" class="study-link" data-nav="glossary">
+              <strong>Ordlista <span aria-hidden="true">↗</span></strong>
+              <span>Slå upp svenska och latinska begrepp.</span>
+            </button>
+          </div>
+        </section>
       </section>
 
-      <!-- EXPLORE -->
-      <section id="explore" class="explore panel" data-panel="explore" hidden>
+      <section id="explore" class="shell page" data-panel="explore" aria-labelledby="mapTitle" hidden>
+        <header class="page-heading">
+          <h2 id="mapTitle" tabindex="-1">Anatomikartan</h2>
+          <p>Välj en punkt på hästen eller ett område i listan för att se nervbanorna.</p>
+        </header>
         <div class="explore-layout">
-          <aside class="system-rail" aria-label="Nervsystem">
-            <h2>Välj system</h2>
-            <div class="system-list" id="systemList"></div>
-            <p class="rail-hint">
-              Klicka på en punkt — då tänds nervbanorna och du ser hur signalerna går.
-            </p>
-          </aside>
-
-          <div class="map-stage">
+          <div class="map-stage surface">
             <div class="map-toolbar">
-              <h2>Anatomikarta</h2>
+              <div class="system-list" id="systemList" role="group" aria-label="Filtrera nervsystem"></div>
               <div class="map-mode" role="group" aria-label="Kartnivå">
                 <button type="button" class="mode-btn" data-map-mode="core">Grund</button>
-                <button type="button" class="mode-btn is-active" data-map-mode="full">
-                  Full karta
-                </button>
+                <button type="button" class="mode-btn" data-map-mode="full">Full karta</button>
               </div>
-              <div class="legend" id="legend"></div>
             </div>
-
             <div class="map-frame">
-              <svg
-                id="horseMap"
-                class="horse-map"
-                viewBox="0 0 1280 720"
-                role="img"
-                aria-label="Interaktiv karta över hästens nervsystem. Sidovy med huvudet åt vänster."
-              >
-                <g id="horseSilhouette"></g>
-                <path
-                  id="spinePath"
-                  class="nerve-path cns-path"
-                  fill="none"
-                  stroke="#2F6F5E"
-                  stroke-width="4"
-                  stroke-linecap="round"
-                  stroke-dasharray="8 10"
-                  opacity="0.22"
-                />
-                <g id="nervePathways" aria-live="polite"></g>
+              <svg id="horseMap" class="horse-map" role="group" aria-label="Hästens nervsystem i sidovy, huvudet åt vänster">
+                <g id="horseSilhouette" aria-hidden="true"></g>
+                <path id="spinePath" fill="none" stroke="#dac69d" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 10" aria-hidden="true" />
+                <g id="nervePathways" aria-hidden="true"></g>
                 <g id="hotspots"></g>
               </svg>
             </div>
+            <div class="region-field">
+              <label for="regionSelect">Område på hästen</label>
+              <button type="button" id="readRegion">Läs om området <span aria-hidden="true">↓</span></button>
+            </div>
+            <select id="regionSelect"></select>
+            <p id="systemNote" class="map-note" aria-live="polite"></p>
           </div>
-
-          <article class="detail-card" id="detailCard" aria-live="polite">
-            <p class="detail-placeholder">
-              Välj en punkt på hästen. Då syns nervbanorna på kartan — och här till höger
-              får du placering, funktion och hur banorna går.
-            </p>
-          </article>
+          <article class="detail-card surface" id="detailCard" aria-live="polite"></article>
         </div>
-
-        <div class="region-chips" id="regionChips" aria-label="Alla områden"></div>
       </section>
 
-      <!-- TOUR -->
-      <section id="tour" class="tour panel" data-panel="tour" hidden>
-        <div class="tour-layout">
-          <div class="tour-progress">
-            <div class="tour-bar"><span id="tourBar"></span></div>
-            <p id="tourStepLabel">Steg 1 av 8</p>
+      <section id="tour" class="shell page reading-width" data-panel="tour" aria-labelledby="tourTitle" hidden>
+        <header class="page-heading">
+          <h2 id="tourTitle" tabindex="-1">Guidad tur</h2>
+          <p>Följ nervsystemet från hjärnan ut i kroppen.</p>
+        </header>
+        <div class="tour-layout surface">
+          <div class="progress-row">
+            <progress id="tourBar" aria-label="Steg i guidad tur"></progress>
+            <span id="tourStepLabel"></span>
           </div>
           <div class="tour-body">
             <div class="tour-map-mini" id="tourMapHost"></div>
             <div class="tour-content" id="tourContent"></div>
           </div>
           <div class="tour-actions">
-            <button type="button" class="btn btn-ghost" id="tourPrev" disabled>
-              Föregående
-            </button>
-            <button type="button" class="btn btn-primary" id="tourNext">Nästa</button>
+            <button type="button" class="btn btn-ghost" id="tourPrev" disabled>Föregående</button>
+            <button type="button" class="btn btn-primary" id="tourNext">Nästa steg</button>
           </div>
         </div>
       </section>
 
-      <!-- QUIZ -->
-      <section id="quiz" class="quiz panel" data-panel="quiz" hidden>
-        <div class="quiz-layout">
-          <header class="quiz-header">
-            <div>
-              <h2 id="quizTitle">Välj quiz</h2>
-              <p id="quizBlurb">Fyra quiz à 24 frågor. Svarsalternativen blandas varje gång.</p>
+      <section id="quiz" class="shell page quiz-layout" data-panel="quiz" aria-labelledby="quizTitle" hidden>
+        <header class="page-heading quiz-header">
+          <div>
+            <h2 id="quizTitle" tabindex="-1">Quiz</h2>
+            <p id="quizBlurb">Välj vad du vill öva på.</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="quizBack" hidden>Alla quiz</button>
+        </header>
+        <div class="quiz-picker" id="quizPicker"></div>
+        <div class="quiz-card surface" id="quizPlay" hidden>
+          <div class="progress-row">
+            <progress id="quizBar" aria-label="Besvarade frågor"></progress>
+            <span id="quizProgress"></span>
+          </div>
+          <form id="quizForm">
+            <div id="quizCard"></div>
+            <div class="quiz-actions">
+              <button type="submit" class="btn btn-primary" id="quizCheck">Kontrollera svar</button>
+              <button type="button" class="btn btn-primary" id="quizNext" hidden>Nästa fråga</button>
+              <button type="button" class="btn btn-primary" id="quizRestart" hidden>Kör igen</button>
             </div>
-            <p id="quizProgress"></p>
-          </header>
-          <div class="quiz-picker" id="quizPicker"></div>
-          <div class="quiz-card" id="quizCard"></div>
-          <div class="quiz-footer">
-            <div class="score-pill" id="scorePill">Poäng: 0</div>
-            <button type="button" class="btn btn-ghost" id="quizCheck" hidden>
-              Kontrollera svar
-            </button>
-            <button type="button" class="btn btn-primary" id="quizNext" hidden>
-              Nästa fråga
-            </button>
-            <button type="button" class="btn btn-primary" id="quizRestart" hidden>
-              Kör igen
-            </button>
-            <button type="button" class="btn btn-ghost" id="quizBack" hidden>
-              Alla quiz
-            </button>
-          </div>
+          </form>
         </div>
       </section>
 
-      <!-- GLOSSARY -->
-      <section id="glossary" class="glossary panel" data-panel="glossary" hidden>
-        <div class="glossary-layout">
-          <header>
-            <h2>Ordlista</h2>
-            <p>Korta förklaringar du kan återvända till medan du lär dig.</p>
-            <label class="search-field">
-              <span class="sr-only">Sök begrepp</span>
-              <input
-                type="search"
-                id="glossarySearch"
-                placeholder="Sök begrepp…"
-                autocomplete="off"
-              />
-            </label>
-          </header>
-          <ul class="glossary-list" id="glossaryList"></ul>
-        </div>
+      <section id="glossary" class="shell page reading-width" data-panel="glossary" aria-labelledby="glossaryTitle" hidden>
+        <header class="page-heading">
+          <h2 id="glossaryTitle" tabindex="-1">Ordlista</h2>
+          <p>Sök på svenska, latin eller en del av förklaringen.</p>
+        </header>
+        <label class="search-field">
+          <span class="sr-only">Sök begrepp</span>
+          <input type="search" id="glossarySearch" placeholder="Sök begrepp…" autocomplete="off" />
+        </label>
+        <p id="glossaryCount" class="glossary-count" role="status"></p>
+        <ul class="glossary-list" id="glossaryList"></ul>
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer shell">
       <p class="footer-love">Älskar dig Cherie / din man.</p>
-      <p class="footer-note">
-        Hov &amp; Hjärna · pedagogisk översikt av hästens nervsystem. Inte en ersättning
-        för veterinärmedicinsk utbildning eller diagnos.
-      </p>
+      <p class="footer-note">En pedagogisk översikt av hästens nervsystem.</p>
     </footer>
 
     <script src="js/horse.js"></script>

@@ -13,38 +13,38 @@
   window.NERVDATA.quizzes = [
     {
       id: "grunder",
-      title: "Quiz 1 · Grunder",
-      blurb: "CNS, PNS, ANS och basbegrepp — översikten först.",
+      title: "Grunder",
+      blurb: "Nervsystemets indelning, signaler och grundfunktioner.",
       questions: [
         Q(
-          "Vad ingår i CNS?",
-          [C("Hjärna och ryggmärg"), W("Bara kranialnerver"), W("Bara ganglier"), W("Bara plexus")],
-          "CNS = hjärna + ryggmärg."
+          "Vad ingår i det centrala nervsystemet (CNS)?",
+          [C("Hjärnan och ryggmärgen"), W("Hjärnan och kranialnerverna"), W("Ryggmärgen och spinalnerverna"), W("Ryggmärgen och de perifera ganglierna")],
+          "Hjärnan och ryggmärgen bildar CNS. Spinalnerverna och de flesta kranialnerverna hör till PNS."
         ),
         Q(
-          "Vad tillhör framför allt PNS?",
-          [W("Enbart lillhjärnan"), C("Kranial- och spinalnerver utanför CNS"), W("Bara CSF"), W("Bara meninger")],
-          "PNS förbinder CNS med kroppen via perifera nerver."
+          "Vilket par består av strukturer i det perifera nervsystemet (PNS)?",
+          [W("Ryggmärgen och lillhjärnan"), C("Ett spinalganglion och en spinalnerv"), W("Hjärnstammen och en spinalnerv"), W("Lillhjärnan och ett spinalganglion")],
+          "Spinalganglier och spinalnerver ligger utanför hjärnan och ryggmärgen."
         ),
         Q(
-          "Vilken struktur innehåller många reflexbågar?",
-          [W("Hovväggen"), C("Ryggmärgen"), W("Binjuremärgen"), W("Manlugg")],
-          "Ryggmärgen både leder signaler och hanterar lokala reflexer."
+          "Var kopplas det centrala ledet i en spinal reflex om?",
+          [W("I storhjärnans bark"), C("I ryggmärgen"), W("I lillhjärnan"), W("I ett spinalganglion")],
+          "Ryggmärgen kan koppla sensorisk information till ett motoriskt svar innan signalen når hjärnbarken."
         ),
         Q(
-          "Vad gör sympatikus främst?",
-          [W("Maximerar digesti i vila"), C("Förbereder kamp/flykt"), W("Bildar CSF"), W("Skapar myelin i CNS")],
-          "Sympatikus höjer beredskap: puls, andning, blod till muskler."
+          "Vilken kombination passar bäst för ett sympatiskt påslag?",
+          [W("Lägre puls och ökad tarmmotorik"), C("Högre puls och minskad tarmmotorik"), W("Lägre puls och vidgade pupiller"), W("Högre puls och sammandragna pupiller")],
+          "Sympatikus ökar kroppens beredskap. Det kan höja pulsen och dämpa aktiviteten i mag-tarmkanalen."
         ),
         Q(
-          "Vad gör parasympatikus främst?",
-          [C("Lugn, återhämtning och matsmältning"), W("Enbart smärtsignalering"), W("Bildar kotpelaren"), W("Styr bara öronen")],
-          "Parasympatikus = ‘lugn och ro’ samt digesti."
+          "Vilka effekter förknippas med parasympatikus i vila?",
+          [C("Lägre puls och ökad tarmmotorik"), W("Högre puls och minskad tarmmotorik"), W("Högre puls och vidgade pupiller"), W("Lägre puls och minskad tarmmotorik")],
+          "Parasympatiska signaler kan bromsa hjärtat och stimulera rörelser i mag-tarmkanalen."
         ),
         Q(
-          "Var sitter plexus brachialis?",
-          [W("I korsbenet"), C("I bogområdet till frambenet"), W("I ögonhålan"), W("Under strålbenet bara")],
-          "Plexus brachialis försörjer frambenet."
+          "Vilket område får sin nervförsörjning från plexus brachialis?",
+          [W("Svalget"), C("Frambenet"), W("Bakbenet"), W("Svansen")],
+          "Plexus brachialis är nervflätan vid bogen som ger upphov till flera frambensnerver."
         ),
         Q(
           "Plexus lumbosacralis försörjer främst…",
@@ -52,19 +52,19 @@
           "Länd-/korsplexus går till bakben och bäcken."
         ),
         Q(
-          "Sensorik går typiskt in till ryggmärgen via…",
-          [W("Ventralroten"), C("Dorsalroten"), W("Gallgången"), W("Senfästet")],
-          "Dorsal = sensorik in, ventral = motorik ut."
+          "Vilken rot leder känselinformation in till ryggmärgen?",
+          [W("Ventralroten"), C("Dorsalroten"), W("Båda rötterna"), W("Varken dorsal- eller ventralroten")],
+          "Dorsalroten leder sensoriska signaler in till ryggmärgen. Ventralroten leder efferenta signaler ut."
         ),
         Q(
-          "Vilken del finjusterar balans och koordination?",
-          [C("Lillhjärnan"), W("Hovbrosket"), W("Mankammen"), W("Gallblåsan")],
-          "Cerebellum = rörelsekvalitet och balans."
+          "Vilken hjärndel finjusterar rörelsernas timing, kraft och precision?",
+          [C("Lillhjärnan"), W("Hypotalamus"), W("Luktbulben"), W("Hippocampus")],
+          "Lillhjärnan jämför planerad rörelse med information om hur rörelsen faktiskt utförs."
         ),
         Q(
-          "Vad är proprioception?",
-          [C("Känsel för led-/muskelposition"), W("Produktion av svett"), W("Bildning av urin"), W("Färgseende i mörker")],
-          "Positionskänsla är avgörande för koordinerad gång."
+          "När hästen känner var benet befinner sig utan att titta använder den främst…",
+          [C("Proprioception"), W("Nociception"), W("Temperaturkänsel"), W("Luktsinne")],
+          "Proprioception ger information om kroppens och ledernas läge och rörelse."
         ),
         Q(
           "Vad är myelin mest känt för?",
@@ -102,9 +102,9 @@
           "Ataxi syns ofta som ‘drucken’ eller okoordinerad rörelse."
         ),
         Q(
-          "Vilka hör till ANS?",
-          [C("Sympatikus"), C("Parasympatikus"), W("Enbart n. radialis"), W("Enbart synnerven")],
-          "ANS inkluderar sympatikus och parasympatikus (samt enteriska kopplingar).",
+          "Vilka är de två autonoma delsystem som ofta jämförs vid stress och vila?",
+          [C("Sympatikus"), C("Parasympatikus"), W("Somatisk motorik"), W("Somatisk sensorik")],
+          "Sympatikus och parasympatikus reglerar många av samma organ. Tarmens enteriska nervsystem kan också arbeta självständigt.",
           true
         ),
         Q(
@@ -120,8 +120,8 @@
         ),
         Q(
           "Vad är ett dermatom?",
-          [C("Hudområde kopplat till en spinalnerv"), W("En muskelbuk"), W("En synaps i CNS"), W("Ett ganglion i binjuren")],
-          "Används bl.a. vid neurologisk nivåbedömning."
+          [W("En muskelgrupp knuten till ett ryggmärgssegment"), C("Ett hudområde knutet till ett ryggmärgssegment"), W("En ansamling nervcellskroppar i ryggmärgen"), W("En lucka mellan två myelinsegment")],
+          "Dermatom beskriver hudens segmentella känsel. Myotom beskriver musklernas segmentella nervförsörjning."
         ),
         Q(
           "Vilken vätska omger och skyddar CNS?",
@@ -144,23 +144,23 @@
 
     {
       id: "funktion",
-      title: "Quiz 2 · Funktion & klinik",
-      blurb: "Vad händer i praktiken — banor, skador och tillämpning.",
+      title: "Funktion och tillämpning",
+      blurb: "Koppla nerver och nervbanor till rörelse, känsel och reflexer.",
       questions: [
         Q(
-          "Radialnervskada ger typiskt…",
-          [C("Svårt att sträcka/stödja frambenet"), W("Bara luktbortfall"), W("Bara dövhet"), W("Enbart diarré")],
-          "Radialnerven är kritisk för sträckning och viktbärande fram."
+          "Vilken funktion kan försämras vid en skada högt upp på n. radialis?",
+          [C("Att sträcka armbågen"), W("Att böja armbågen med biceps"), W("Att sträcka knäleden i bakbenet"), W("Att föra bakbenet in mot kroppen")],
+          "N. radialis försörjer bland annat triceps, som sträcker armbågen och hjälper frambenet att bära vikt."
         ),
         Q(
-          "Femoralnerven är särskilt viktig för…",
-          [W("Ögonlockets blinkning"), C("Knästräckning via quadriceps"), W("Luktsinnet"), W("Öronens rörlighet")],
-          "N. femoralis till quadriceps = stå/sträck bak."
+          "Vilken rörelse är n. femoralis särskilt viktig för?",
+          [W("Böjning av hasen"), C("Sträckning av bakbenets knäled"), W("Böjning av bakbenets knäled"), W("Sträckning av frambenets armbåge")],
+          "N. femoralis försörjer quadriceps, som sträcker bakbenets knäled."
         ),
         Q(
-          "Vilken nerv fortsätter ofta som tibialis/peroneus?",
-          [W("N. olfactorius"), C("N. ischiadicus"), W("N. opticus"), W("N. facialis")],
-          "Ischiadicus delar sig distalt i bl.a. tibialis och peroneus."
+          "Vilken nerv delar upp sig i n. tibialis och n. fibularis communis?",
+          [W("N. femoralis"), C("N. ischiadicus"), W("N. obturatorius"), W("N. gluteus cranialis")],
+          "N. ischiadicus förgrenar sig i n. tibialis och n. fibularis communis, även kallad n. peroneus communis."
         ),
         Q(
           "Vagusnerven bidrar starkt till…",
@@ -168,9 +168,9 @@
           "Vagus = viktig ‘broms’ till hjärta och mag-tarm."
         ),
         Q(
-          "Långvarig sympatisk överaktivitet kan…",
-          [C("Störa återhämtning och digesti"), W("Alltid förbättra kolikläget"), W("Bilda mer CSF automatiskt"), W("Ta bort behovet av proprioception")],
-          "Stressberedskap dämpar ofta matsmältning och återhämtning."
+          "Under ett akut stresspåslag dämpas tarmens rörelser. Vilket delsystem bidrar till effekten?",
+          [C("Sympatikus"), W("Parasympatikus"), W("Somatiska motorneuronen till frambenet"), W("Sensoriska banor från lillhjärnan")],
+          "Sympatikus prioriterar beredskap och kan hämma tarmmotiliteten."
         ),
         Q(
           "Cauda equina består främst av…",
@@ -183,24 +183,24 @@
           "Tarmens lokala nervnätverk samverkar med ANS."
         ),
         Q(
-          "Muskelspolar registrerar främst…",
-          [C("Muskelns längd/sträckning"), W("Blodets pH i magen"), W("Ljusintensitet"), W("Luktämnen")],
-          "Viktiga för proprioception och sträckreflexer."
+          "Vilken förändring registrerar en muskelspole direkt?",
+          [C("Muskelns längd och hur snabbt den förändras"), W("Kraften som överförs genom senan"), W("Trycket som utövas mot huden"), W("Temperaturen i muskeln")],
+          "Muskelspolar signalerar muskellängd och förändringar i längden. Det bidrar till positionskänslan och sträckreflexen."
         ),
         Q(
-          "Golgis senorgan känner av…",
-          [W("Lukt"), C("Spänning i senan"), W("Färg"), W("Lufttryck i bihålor")],
-          "Skyddar mot överbelastning via senspänning."
+          "Vilken signal förmedlar Golgis senorgan?",
+          [W("Muskelns längd"), C("Spänningen i övergången mellan muskel och sena"), W("Ledens rotationsriktning"), W("Tryck i huden")],
+          "Golgis senorgan registrerar kraften som muskeln överför till senan och ger återkoppling till nervsystemet."
         ),
         Q(
-          "Dropped elbow hos häst kopplas ofta till…",
-          [C("N. radialis"), W("N. olfactorius"), W("N. opticus"), W("N. vestibulocochlearis")],
-          "Klassisk klinisk koppling till radialnerven."
+          "Vilken nerv styr en stor del av armbågens böjmuskulatur, till exempel biceps?",
+          [C("N. musculocutaneus"), W("N. radialis"), W("N. medianus"), W("N. ulnaris")],
+          "N. musculocutaneus försörjer bland annat biceps brachii och brachialis, som böjer armbågen."
         ),
         Q(
-          "Asymmetriska läppar/ögonlock kan tippa mot påverkan av…",
-          [W("N. radialis"), C("N. facialis (VII)"), W("N. femoralis"), W("N. ischiadicus")],
-          "Ansiktsnerven styr mimik/ansiktsmuskler."
+          "Vilken nerv leder den motoriska signalen som sluter ögonlocket?",
+          [W("N. trigeminus (V)"), C("N. facialis (VII)"), W("N. opticus (II)"), W("N. abducens (VI)")],
+          "N. facialis aktiverar muskeln som sluter ögonlocket. Trigeminus förmedlar bland annat känsel från ansiktet."
         ),
         Q(
           "Vilka hör till frambenets viktiga nerver?",
@@ -215,9 +215,9 @@
           true
         ),
         Q(
-          "Tryck mot ryggmärgen i ländområdet påverkar oftast…",
-          [C("Bakdelen mer än huvudet"), W("Bara luktsinnet"), W("Bara synen"), W("Bara öronen")],
-          "Nivån avgör vilka segment/nerver som drabbas."
+          "Vilken signal passerar ländryggmärgen på väg upp mot hjärnan?",
+          [C("Beröring från bakbenets hud"), W("Ljus från näthinnan"), W("Ljud från innerörat"), W("Beröring från mulen")],
+          "Känselsignaler från bakbenet går in i ryggmärgen och kan sedan ledas upp till hjärnan."
         ),
         Q(
           "Varför är proprioception viktig för equiterapeuter att förstå?",
@@ -225,9 +225,9 @@
           "Utan bra positionskänsla blir rörelsemönstret osäkert."
         ),
         Q(
-          "Parasympatisk tonus stödjs ofta av…",
-          [C("Trygghet, tuggning och regelbundenhet"), W("Konstant panik"), W("Total sömnbrist alltid"), W("Att ta bort all fiber")],
-          "Lugn miljö och digesti hänger ihop med parasympatikus."
+          "Vilken nerv förmedlar parasympatiska signaler som kan sänka hjärtfrekvensen?",
+          [C("N. vagus"), W("N. phrenicus"), W("N. trigeminus"), W("N. hypoglossus")],
+          "Parasympatiska fibrer i vagusnerven påverkar bland annat cellerna som styr hjärtats frekvens."
         ),
         Q(
           "Vilken struktur är ‘gränssträngen’?",
@@ -251,9 +251,9 @@
           "Plexus = fläta där flera banor samlas innan benet."
         ),
         Q(
-          "Ataxi utan tydlig pares tippar mer mot…",
-          [C("Koordinations-/banproblem (t.ex. cerebellärt/sensoriskt)"), W("Enbart hullet"), W("Enbart skoning"), W("Enbart mankammsfett")],
-          "Ataxi = koordinationsstörning, inte nödvändigtvis kraftlöshet."
+          "Vad skiljer ataxi från pares?",
+          [C("Ataxi gäller koordination, pares gäller muskelkraft"), W("Ataxi gäller muskelkraft, pares gäller koordination"), W("Ataxi gäller endast balansorganet, pares endast ryggmärgen"), W("Båda orden betyder minskad muskelkraft")],
+          "Ataxi är bristande koordination. Pares betyder nedsatt förmåga att aktivera muskler. De kan förekomma tillsammans."
         ),
         Q(
           "Vad gör neuromuskulära synapsen?",
@@ -261,27 +261,27 @@
           "Acetylkolin utlöser typiskt muskelkontraktion där."
         ),
         Q(
-          "Varför nämns dermatom i neurologi?",
-          [C("För att koppla känselbortfall till nervnivå"), W("För att mäta hullet"), W("För att välja bett"), W("För att välja schampo")],
-          "Hudområdets nervförsörjning hjälper lokalisera nivå."
+          "Varför är dermatom viktiga för att förstå känselbortfall?",
+          [C("De kopplar hudområden till ryggmärgssegment"), W("De kopplar skelettmuskler till senfästen"), W("De anger var motoriska ändplattor ligger"), W("De visar vilka hudområden som saknar känselnerver")],
+          "Mönstret av förändrad känsel kan ge ledtrådar om vilka nervrötter eller segment som berörs. Angränsande dermatom överlappar."
         ),
         Q(
-          "Vilken kombination hör till ‘lugn och digesti’?",
-          [C("Parasympatikus och vagus"), W("Bara sympatikus och adrenalin"), W("Bara n. radialis"), W("Bara n. opticus")],
-          "Vagus/parasympatikus bromsar och stödjer matsmältning."
+          "Vilken del av nervsystemet samordnar lokala rörelser i tarmväggen?",
+          [C("Det enteriska nervsystemet"), W("Lillhjärnan"), W("Somatiska motorneuronen"), W("Det vestibulära systemet")],
+          "Enteriska nervkretsar kan driva lokala reflexer i tarmen och påverkas av sympatiska och parasympatiska signaler."
         ),
       ],
     },
 
     {
       id: "struktur",
-      title: "Quiz 3 · Strukturer & begrepp",
-      blurb: "Hjärndelar, hinnor, banor och termer som dyker upp i anatomin.",
+      title: "Strukturer och begrepp",
+      blurb: "Hjärnans delar, hinnor och nervvävnadens uppbyggnad.",
       questions: [
         Q(
-          "Cerebellum är latin för…",
-          [C("Lillhjärnan"), W("Storhjärnan"), W("Ryggmärgen"), W("Hovbenet")],
-          "Cerebellum = lillhjärnan."
+          "Vilken struktur heter cerebellum på latin?",
+          [C("Lillhjärnan"), W("Storhjärnan"), W("Hjärnstammen"), W("Ryggmärgen")],
+          "Cerebellum är lillhjärnan, som bland annat finjusterar rörelse och balans."
         ),
         Q(
           "Cerebrum syftar på…",
@@ -289,20 +289,20 @@
           "Cerebrum = storhjärnan."
         ),
         Q(
-          "Medulla spinalis är…",
-          [C("Ryggmärgen"), W("Luktnerven"), W("Ansiktsnerven"), W("En sena")],
-          "Klassiskt latinskt namn för ryggmärgen."
+          "Vilken struktur heter medulla spinalis?",
+          [C("Ryggmärgen"), W("Förlängda märgen"), W("Mitthjärnan"), W("Storhjärnan")],
+          "Medulla spinalis är ryggmärgen. Medulla oblongata är förlängda märgen i hjärnstammen."
         ),
         Q(
-          "Vilka är hjärn-/ryggmärgshinnor?",
-          [C("Dura mater"), C("Pia mater"), W("N. radialis"), W("N. femoralis")],
-          "Meningerna inkluderar dura, arachnoidea och pia.",
+          "Vilka av följande strukturer är hjärn- och ryggmärgshinnor?",
+          [C("Dura mater"), C("Pia mater"), W("Medulla oblongata"), W("Corpus callosum")],
+          "De tre hinnorna heter dura mater, arachnoidea och pia mater.",
           true
         ),
         Q(
-          "Oligodendrocyter bildar myelin i…",
-          [C("CNS"), W("Bara huden"), W("Bara senor"), W("Bara hovväggen")],
-          "I PNS är det främst Schwannceller."
+          "Vilken celltyp bildar myelin runt axon i CNS?",
+          [C("Oligodendrocyter"), W("Schwannceller"), W("Mikroglia"), W("Sensoriska neuron")],
+          "Oligodendrocyter myeliniserar axon i CNS. I PNS sköter Schwannceller den uppgiften."
         ),
         Q(
           "Schwannceller bildar myelin i…",
@@ -310,14 +310,14 @@
           "PNS-myelin = Schwann."
         ),
         Q(
-          "Ranviersk nod är…",
-          [C("Lucka i myelinskidan"), W("Ett ganglion i buken"), W("En kotkropp"), W("Ett ögonlock")],
-          "Här ‘hoppar’ impulsledningen framåt."
+          "Vad är en Ranviersk nod?",
+          [C("Ett mellanrum mellan två myelinsegment längs ett axon"), W("En förgrening av en dendrit"), W("En grupp nervcellskroppar i ryggmärgen"), W("Mellanrummet mellan två celler i en synaps")],
+          "Vid noden ligger axonmembranet fritt från myelin och aktionspotentialen kan återbildas där."
         ),
         Q(
-          "Saltatorisk ledning betyder…",
-          [C("Att impulsen hoppar mellan noder längs myeliniserat axon"), W("Att hästen galopperar"), W("Att tarmen står still"), W("Att CSF försvinner")],
-          "Myelin + noder = snabbare ledning."
+          "Var återbildas aktionspotentialen vid saltatorisk impulsledning?",
+          [C("Vid Ranviers noder"), W("Under varje myelinskida"), W("I nervcellens kärna"), W("I synapsklyftan")],
+          "Signalen sprids snabbt under myelinet och aktionspotentialen återbildas vid nästa Ranvierska nod."
         ),
         Q(
           "En nucleus i CNS är…",
@@ -327,23 +327,23 @@
         Q(
           "Conus medullaris är…",
           [C("Ryggmärgens avsmalnande slut"), W("Ögats pupill"), W("Örats trumhinna"), W("Näsans slemhinna")],
-          "Därefter fortsätter ofta cauda equina-rötter."
+          "Nervrötter fortsätter i kotkanalen efter ryggmärgens slut och bildar cauda equina."
         ),
         Q(
-          "Vilka hör till hjärnstammen?",
-          [C("Pons"), C("Medulla oblongata"), W("Hovväggen"), W("Strålbenet")],
-          "Hjärnstammen inkluderar mitthjärna, pons och förlängda märgen.",
+          "Vilka av de här strukturerna ingår i hjärnstammen?",
+          [C("Pons"), C("Medulla oblongata"), W("Lillhjärnan"), W("Storhjärnans bark")],
+          "Hjärnstammen består av mitthjärnan, pons och medulla oblongata.",
           true
         ),
         Q(
-          "Blod-hjärnbarriären gör främst att…",
-          [C("Passage till nervvävnad regleras/skyddas"), W("Hästen får bättre hullet automatiskt"), W("Hovarna växer snabbare"), W("Öronen rör sig")],
-          "Selektiv barriär runt CNS."
+          "Vilken uppgift har blod-hjärnbarriären?",
+          [C("Reglera vilka ämnen som passerar från blodet till hjärnvävnaden"), W("Avlägsna myelin från skadade perifera nerver"), W("Leda nervimpulser mellan hjärnhalvorna"), W("Bilda nya nervcellskroppar i ryggmärgen")],
+          "Barriären reglerar utbytet med blodet och hjälper till att hålla hjärnans kemiska miljö stabil."
         ),
         Q(
-          "Aktionspotential är…",
-          [C("Elektrisk impuls längs nervcellen"), W("En ledinflammation"), W("En foderstat"), W("En sadelgjord")],
-          "Nervimpulsens elektriska ‘fyrning’."
+          "Vad är en aktionspotential i ett axon?",
+          [C("En kort elektrisk förändring i cellmembranet som kan fortledas"), W("Frisättningen av en signalsubstans i synapsklyftan"), W("En stadig spänningsskillnad i vila"), W("En lucka mellan två myelinsegment")],
+          "Aktionspotentialen är den elektriska impulsen. När den når en kemisk synaps kan den utlösa frisättning av signalsubstans."
         ),
         Q(
           "Övre motorneuron ligger typiskt…",
@@ -357,7 +357,7 @@
         ),
         Q(
           "Myotom betyder…",
-          [C("Muskelgrupp kopplad till en spinalnerv"), W("Hudområde"), W("En hinna"), W("En synapsbara")],
+          [C("Muskelgrupp kopplad till en spinalnerv"), W("Hudområde"), W("En hinna"), W("En kontakt mellan två nervceller")],
           "Myotom ≈ muskel, dermatom ≈ hud."
         ),
         Q(
@@ -366,9 +366,9 @@
           "Nervfläta där banor omgrupperas."
         ),
         Q(
-          "Vilka påståenden stämmer om CSF?",
-          [C("Ger stötdämpning kring CNS"), C("Bidrar till transport/metabolism"), W("Är densamma som ledvätska i kotleden alltid"), W("Bildas i hovväggen")],
-          "CSF omger CNS i sitt eget system.",
+          "Vilka påståenden stämmer om cerebrospinalvätskan (CSF)?",
+          [C("Den ger stötdämpning kring hjärnan och ryggmärgen"), C("Den finns mellan arachnoidea och pia mater"), W("Den är en del av myelinskidan"), W("Den finns normalt inuti perifera ganglier som en egen vätskeficka")],
+          "CSF finns bland annat i subaraknoidalrummet mellan arachnoidea och pia mater.",
           true
         ),
         Q(
@@ -392,9 +392,9 @@
           "Reflexkretsar och omkopplingar sitter här."
         ),
         Q(
-          "Pedunklar till cerebellum är…",
-          [C("Förbindelsebanor till övriga CNS"), W("Senor i frambenet"), W("Hudveck"), W("Öronmuskler")],
-          "Cerebellära pedunklar kopplar lillhjärnan till hjärnstam m.m."
+          "Vilka strukturer förbinder lillhjärnan med hjärnstammen?",
+          [C("De cerebellära pedunklarna"), W("Corpus callosum"), W("Spinalnervernas dorsalrötter"), W("Cauda equina")],
+          "Lillhjärnans pedunklar är nervfiberbanor mellan lillhjärnan och hjärnstammen."
         ),
         Q(
           "Truncus encephali syftar på…",
@@ -406,8 +406,8 @@
 
     {
       id: "nervnamn",
-      title: "Quiz 4 · Nervnamn",
-      blurb: "Vad är nerven? Placering och funktion bakom namnen.",
+      title: "Nervnamn",
+      blurb: "Känn igen kranialnerver och nerver i fram- och bakben.",
       questions: [
         Q(
           "N. olfactorius (I) är…",
@@ -420,14 +420,14 @@
           "II = syn."
         ),
         Q(
-          "N. trigeminus (V) är främst…",
-          [C("Känsel i huvudet + tuggmotorik"), W("Syn"), W("Lukt"), W("Frambenets sträckning")],
-          "Trillingnerven = huvudets stora känselnerv + tugga."
+          "Vilken kombination beskriver n. trigeminus (V)?",
+          [C("Ansiktskänsel och tuggmotorik"), W("Ansiktsmimik och blinkning"), W("Hörsel och balans"), W("Syn och pupillförträngning")],
+          "Trigeminus förmedlar känsel från stora delar av huvudet. Dess underkäksgren försörjer också tuggmusklerna."
         ),
         Q(
-          "N. facialis (VII) styr främst…",
-          [C("Ansiktsmimik"), W("Knästräckning"), W("Lukt"), W("Hasens sträckning bak")],
-          "VII = ansiktsnerven."
+          "Vilken uppgift hör till n. facialis (VII)?",
+          [C("Att röra läpparna"), W("Att känna beröring på mulen"), W("Att aktivera tuggmuskeln masseter"), W("Att dra tungan bakåt")],
+          "Facialis styr mimisk muskulatur, bland annat muskler som rör läpparna."
         ),
         Q(
           "N. vestibulocochlearis (VIII) hör till…",
@@ -435,9 +435,9 @@
           "VIII = vestibulocochlearis."
         ),
         Q(
-          "N. vagus (X) är…",
-          [C("Viktig parasympatisk organ-nerv"), W("Synnerven"), W("Luktnerven"), W("Enbart en hudnerv i örat")],
-          "X når hjärta, lungor och mag-tarm."
+          "Vilken nerv bär parasympatiska fibrer till organ i både bröst- och bukhålan?",
+          [C("N. vagus"), W("N. glossopharyngeus"), W("N. oculomotorius"), W("N. facialis")],
+          "Vagus når bland annat hjärta, lungor och delar av mag-tarmkanalen."
         ),
         Q(
           "N. hypoglossus (XII) styr…",
@@ -445,14 +445,14 @@
           "XII = tunga."
         ),
         Q(
-          "N. radialis hör till…",
-          [C("Frambenet (sträckning/stöd)"), W("Lukt"), W("Syn"), W("Enbart svansen")],
-          "Viktig plexus brachialis-nerv."
+          "Vilket nervplexus ger upphov till n. radialis?",
+          [C("Plexus brachialis"), W("Plexus lumbosacralis"), W("Plexus myentericus"), W("Plexus submucosus")],
+          "N. radialis utgår från plexus brachialis och försörjer sträckmuskler i frambenet."
         ),
         Q(
-          "N. medianus hör till…",
-          [C("Frambenet (böjning/känsel distalt)"), W("Synnerven"), W("Luktnerven"), W("Öronmuskeln bara")],
-          "Medianus kompletterar frambenets funktion tillsammans med ulnaris m.fl."
+          "Vilken av följande nerver förmedlar känsel från frambenets distala, palmara sida?",
+          [C("N. medianus"), W("N. femoralis"), W("N. obturatorius"), W("N. gluteus cranialis")],
+          "N. medianus bidrar via sina grenar till känselförsörjningen på frambenets palmara sida."
         ),
         Q(
           "N. ulnaris hör till…",
@@ -460,9 +460,9 @@
           "Ulnaris är en namngiven frambensnerv från plexus."
         ),
         Q(
-          "N. femoralis hör till…",
-          [C("Bakbenet / quadriceps"), W("Synnerven"), W("Ansiktsmimik"), W("Lukt")],
-          "Femoralis = knästräckare bak."
+          "Vilken nerv förmedlar motoriska signaler till quadriceps?",
+          [C("N. femoralis"), W("N. ischiadicus"), W("N. obturatorius"), W("N. gluteus caudalis")],
+          "N. femoralis aktiverar quadriceps, som sträcker bakbenets knäled."
         ),
         Q(
           "N. ischiadicus är…",
@@ -475,24 +475,24 @@
           "Kommer från ischiadicus-komplexet."
         ),
         Q(
-          "N. peroneus (fibularis) är…",
-          [C("Fortsättning i bakbenet mer kranialt/dorsalt"), W("Luktnerven"), W("Synnerven"), W("Vagus")],
-          "Viktig distalt kring has/digiter tillsammans med tibialis."
+          "Vilket namn är synonymt med n. fibularis communis?",
+          [C("N. peroneus communis"), W("N. tibialis"), W("N. saphenus"), W("N. obturatorius")],
+          "Fibularis och peroneus är två namn för samma nerv, en gren av n. ischiadicus."
         ),
         Q(
-          "N. oculomotorius (III) påverkar…",
-          [C("Ögonmuskler / ögonrörelser"), W("Knästräckning"), W("Hovväggens lameller"), W("Svansbenet")],
-          "III är en ögonmuskelnerv."
+          "Vilken kranialnerv styr flertalet yttre ögonmuskler och förmedlar parasympatiska signaler till pupillen?",
+          [C("N. oculomotorius (III)"), W("N. trochlearis (IV)"), W("N. abducens (VI)"), W("N. opticus (II)")],
+          "N. oculomotorius styr flera av ögats rörelsemuskler och leder signaler för pupillens sammandragning."
         ),
         Q(
-          "N. abducens (VI) påverkar…",
-          [C("Ögonrörelse (abduktion)"), W("Lukt"), W("Tarmens enteriska plexus direkt"), W("Hovens stråle")],
-          "VI = abducens."
+          "Vilken kranialnerv aktiverar m. rectus lateralis, som för ögat utåt?",
+          [C("N. abducens (VI)"), W("N. trochlearis (IV)"), W("N. facialis (VII)"), W("N. oculomotorius (III)")],
+          "N. abducens försörjer bland annat m. rectus lateralis, som vrider ögat bort från nosens mittlinje."
         ),
         Q(
-          "N. trochlearis (IV) påverkar…",
-          [C("Ögonmuskelmotorik"), W("Femoralisfunktion"), W("Radialisfunktion"), W("CSF-produktion i hoven")],
-          "IV hör till ögonmuskelnerverna."
+          "Vilken kranialnerv försörjer den dorsala sneda ögonmuskeln?",
+          [C("N. trochlearis (IV)"), W("N. oculomotorius (III)"), W("N. abducens (VI)"), W("N. opticus (II)")],
+          "N. trochlearis styr m. obliquus dorsalis. Oculomotorius och abducens styr andra yttre ögonmuskler."
         ),
         Q(
           "Vilka är kranialnerver?",
@@ -528,9 +528,9 @@
           "Viktig för bogmuskulatur; klinik kring bog/skulder."
         ),
         Q(
-          "Vilken nerv är ‘X’ i kranialnervsnumreringen?",
-          [W("Opticus"), W("Trigeminus"), C("Vagus"), W("Hypoglossus")],
-          "Kom ihåg: X = vagus."
+          "Vilken nerv försörjer flera av musklerna som för bakbenet in mot kroppens mittlinje?",
+          [C("N. obturatorius"), W("N. femoralis"), W("N. tibialis"), W("N. fibularis communis")],
+          "N. obturatorius försörjer flera adduktorer på lårets insida. De för benet in mot kroppens mittlinje."
         ),
       ],
     },

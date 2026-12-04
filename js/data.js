@@ -290,8 +290,8 @@ window.NERVDATA = {
         },
       ],
       learn: [
-        "Hästen är en herbivor med stor tarm — parasympatikus är avgörande för digesti.",
-        "Trygg miljö, tuggning och regelbundenhet stödjer parasympatisk tonus.",
+        "Parasympatiska signaler kan stimulera tarmrörelser och samverkar med tarmens egna nervkretsar.",
+        "Parasympatiska fibrer går bland annat i vagusnerven och i bäckennerver.",
         "Kolikrisk ökar när matsmältningen störs — nervstyrning är en del av bilden.",
       ],
       tip: "Parasympatikus = broms och matsmältning. Vagus är stjärnspelaren.",
@@ -555,7 +555,7 @@ window.NERVDATA = {
   ],
 
   overviewNote:
-    "Grundkartan visar huvudindelningen. Slå på Full karta för fler strukturer som ofta ingår i anatomikursen: hjärndelar, hinnor, namngivna nerver, cauda equina, enteriska systemet och receptorer.",
+    "Kartan är schematisk. Välj Full karta för fler hjärndelar, hinnor och namngivna nerver.",
 
   tour: [
     "hjarnan",

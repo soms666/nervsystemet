@@ -2,7 +2,7 @@
  * Hästillustration (sidovy, huvud åt vänster) + nervpunkter + nervbanor.
  */
 window.HORSE_SVG = {
-  viewBox: "0 0 1280 720",
+  viewBox: "220 35 805 625",
   imageSrc: "img/horse-silhouette.jpg",
 
   hotspots: {
@@ -411,18 +411,6 @@ window.HORSE_SVG = {
       />`;
   },
 
-  heroMarkup() {
-    return `
-      <image
-        href="${this.imageSrc}"
-        x="40" y="10" width="560" height="340"
-        preserveAspectRatio="xMidYMid meet"
-      />
-      <circle class="pulse-dot" cx="220" cy="120" r="7" fill="#2F6F5E"/>
-      <circle class="pulse-dot delay" cx="360" cy="125" r="5" fill="#2F6F5E"/>
-      <circle class="pulse-dot delay2" cx="290" cy="200" r="5" fill="#c4784a"/>`;
-  },
-
   /** SVG-markup för ett områdes nervbanor */
   pathwaysMarkup(regionId, color) {
     const paths = this.pathways[regionId] || [];
@@ -434,9 +422,9 @@ window.HORSE_SVG = {
         const delay = (i * 0.18).toFixed(2);
         return `
           <g class="pathway-line" data-path="${p.id}">
-            <path class="pathway-glow" d="${p.d}" fill="none" stroke="${color}"
+            <path d="${p.d}" fill="none" stroke="#f7ead1"
                   stroke-width="${w + 6}" stroke-linecap="round" stroke-linejoin="round"
-                  opacity="0.18"/>
+                  opacity="0.78"/>
             <path class="pathway-core" d="${p.d}" fill="none" stroke="${color}"
                   stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"
                   stroke-dasharray="14 16" style="animation-delay:${delay}s"/>
@@ -445,26 +433,7 @@ window.HORSE_SVG = {
       })
       .join("");
 
-    const legend = paths
-      .map(
-        (p, i) => `
-        <g class="pathway-legend-item" transform="translate(40, ${48 + i * 34})">
-          <line x1="0" y1="0" x2="36" y2="0" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
-          <text x="46" y="5" font-family="Outfit,sans-serif" font-size="18" fill="#15201b">${p.label}</text>
-        </g>`
-      )
-      .join("");
-
-    return `
-      <g class="pathways-active" data-region="${regionId}">
-        ${lines}
-        <g class="pathway-legend" opacity="0.92">
-          <rect x="24" y="20" width="340" height="${28 + paths.length * 34}" rx="14"
-                fill="rgba(244,250,245,0.88)" stroke="rgba(21,32,27,0.1)"/>
-          <text x="40" y="44" font-family="Fraunces,Georgia,serif" font-size="17" font-weight="700" fill="#1b3a30">Nervbanor</text>
-          ${legend}
-        </g>
-      </g>`;
+    return `<g class="pathways-active">${lines}</g>`;
   },
 
   mapWithSpot(spotId, color) {
@@ -476,13 +445,7 @@ window.HORSE_SVG = {
         ${
           pos
             ? `
-          <circle cx="${pos.x}" cy="${pos.y}" r="28" fill="none" stroke="${color}" stroke-width="4" opacity="0.5">
-            <animate attributeName="r" values="22;36;22" dur="2.2s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.7;0.15;0.7" dur="2.2s" repeatCount="indefinite"/>
-          </circle>
-          <circle cx="${pos.x}" cy="${pos.y}" r="13" fill="${color}" stroke="#f4faf5" stroke-width="3"/>
-          <text x="${pos.x}" y="${pos.y - 42}" text-anchor="middle"
-                font-family="Outfit,sans-serif" font-size="22" font-weight="600" fill="#15201b">${pos.label}</text>`
+          <circle cx="${pos.x}" cy="${pos.y}" r="16" fill="${color}" stroke="#ebcf9a" stroke-width="5"/>`
             : ""
         }
       </svg>`;

@@ -1,225 +1,122 @@
 (() => {
   const data = window.NERVDATA;
   const horse = window.HORSE_SVG;
-  if (!data || !horse) return;
-
-  const systemById = Object.fromEntries(data.systems.map((s) => [s.id, s]));
-  const regionById = Object.fromEntries(data.regions.map((r) => [r.id, r]));
-  const hotspotPos = horse.hotspots;
-
+  const $ = (id) => document.getElementById(id);
+  const panels = [...document.querySelectorAll("[data-panel]")];
+  const nav = document.querySelectorAll(".nav [data-nav]");
+  const systemById = Object.fromEntries(data.systems.map((system) => [system.id, system]));
+  const regionById = Object.fromEntries(data.regions.map((region) => [region.id, region]));
+  const quizById = Object.fromEntries(data.quizzes.map((quiz) => [quiz.id, quiz]));
+  // Bump the version if questions or options change order.
+  const quizStorageKey = "hov-hjarna.quiz.v1";
+  const attempts = loadAttempts();
   const state = {
-    panel: "hero",
     activeSystem: "all",
-    mapMode: "full",
-    activeRegion: null,
+    mapMode: "core",
+    activeRegion: "hjarnan",
     tourIndex: 0,
     quizId: null,
     quizIndex: 0,
-    quizScore: 0,
-    quizAnswered: false,
-    quizDone: false,
-    quizShuffled: null,
-    quizSelected: [],
   };
 
-  const els = {
-    navButtons: document.querySelectorAll("[data-nav]"),
-    panels: document.querySelectorAll("[data-panel]"),
-    navToggle: document.querySelector(".nav-toggle"),
-    nav: document.querySelector(".nav"),
-    systemList: document.getElementById("systemList"),
-    legend: document.getElementById("legend"),
-    hotspots: document.getElementById("hotspots"),
-    detailCard: document.getElementById("detailCard"),
-    regionChips: document.getElementById("regionChips"),
-    tourBar: document.getElementById("tourBar"),
-    tourStepLabel: document.getElementById("tourStepLabel"),
-    tourContent: document.getElementById("tourContent"),
-    tourMapHost: document.getElementById("tourMapHost"),
-    tourPrev: document.getElementById("tourPrev"),
-    tourNext: document.getElementById("tourNext"),
-    quizCard: document.getElementById("quizCard"),
-    quizPicker: document.getElementById("quizPicker"),
-    quizTitle: document.getElementById("quizTitle"),
-    quizBlurb: document.getElementById("quizBlurb"),
-    quizProgress: document.getElementById("quizProgress"),
-    scorePill: document.getElementById("scorePill"),
-    quizNext: document.getElementById("quizNext"),
-    quizCheck: document.getElementById("quizCheck"),
-    quizRestart: document.getElementById("quizRestart"),
-    quizBack: document.getElementById("quizBack"),
-    glossaryList: document.getElementById("glossaryList"),
-    glossarySearch: document.getElementById("glossarySearch"),
-  };
-
-  function showPanel(name) {
-    state.panel = name;
-    els.panels.forEach((panel) => {
-      const active = panel.dataset.panel === name;
-      panel.hidden = !active;
-      panel.classList.toggle("is-active", active);
+  function showPanel(name, focus = true) {
+    const active = panels.find((panel) => panel.id === name) || $("hero");
+    panels.forEach((panel) => { panel.hidden = panel !== active; });
+    nav.forEach((button) => {
+      if (button.dataset.nav === active.id) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
     });
-    document.querySelectorAll(".nav button").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.nav === name);
-    });
-    els.nav?.classList.remove("is-open");
-    els.navToggle?.setAttribute("aria-expanded", "false");
-
-    if (name === "tour") renderTour();
-    if (name === "quiz") renderQuizHome();
-    if (name === "glossary") renderGlossary();
+    if (focus) {
+      $(active.getAttribute("aria-labelledby")).focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
   }
 
-  function systemColor(systemId) {
-    return systemById[systemId]?.color || "#2F6F5E";
+  function navigate(name) {
+    const hash = `#${name}`;
+    if (location.hash !== hash) history.pushState(null, "", hash);
+    showPanel(name);
   }
 
-  function renderSystems() {
-    const allBtn = `
-      <button type="button" class="system-btn is-active" data-system="all" style="--sys:#2F6F5E">
-        <strong>Alla system</strong>
-        <span>Visa hela kartan</span>
-      </button>`;
+  function focusInView(target) {
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "nearest" });
+  }
 
-    els.systemList.innerHTML =
-      allBtn +
-      data.systems
-        .map(
-          (s) => `
-        <button type="button" class="system-btn" data-system="${s.id}" style="--sys:${s.color}">
-          <strong>${s.short} · ${s.name}</strong>
-          <span>${s.summary}</span>
-        </button>`
-        )
-        .join("");
+  function renderMap() {
+    const regions = data.regions.filter((region) =>
+      (state.mapMode === "full" || region.tier !== "extra") &&
+      (state.activeSystem === "all" || region.system === state.activeSystem)
+    );
+    if (!regions.some((region) => region.id === state.activeRegion)) {
+      state.activeRegion = regions[0]?.id || "";
+    }
 
-    els.legend.innerHTML = data.systems
-      .map(
-        (s) => `<span><i style="background:${s.color}"></i>${s.short}</span>`
-      )
+    $("regionSelect").innerHTML = regions
+      .map((region) => `<option value="${region.id}">${region.name}</option>`)
       .join("");
+    $("regionSelect").disabled = regions.length === 0;
+    $("systemNote").textContent = systemById[state.activeSystem]?.summary || data.overviewNote;
+
+    const visibleIds = new Set(regions.map((region) => region.id));
+    document.querySelectorAll(".hotspot").forEach((spot) => {
+      spot.toggleAttribute("hidden", !visibleIds.has(spot.dataset.region));
+    });
+    document.querySelectorAll(".system-btn").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.system === state.activeSystem));
+    });
+    document.querySelectorAll("[data-map-mode]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.mapMode === state.mapMode));
+    });
+    selectRegion(state.activeRegion);
   }
 
-  function regionVisible(region) {
-    const tierOk = state.mapMode === "full" || region.tier !== "extra";
-    const sysOk = state.activeSystem === "all" || region.system === state.activeSystem;
-    return tierOk && sysOk;
-  }
+  function mountMap() {
+    $("horseMap").setAttribute("viewBox", horse.viewBox);
+    $("horseSilhouette").innerHTML = horse.silhouette();
+    $("spinePath").setAttribute("d", horse.spinePath);
+    $("systemList").innerHTML = '<button type="button" class="system-btn" data-system="all">Alla</button>' +
+      data.systems.map((system) =>
+        `<button type="button" class="system-btn" data-system="${system.id}" aria-label="${system.short} – ${system.name}" style="--sys:${system.color}">${system.short}</button>`
+      ).join("");
 
-  function applyVisibility() {
-    document.querySelectorAll(".hotspot").forEach((hs) => {
-      const region = regionById[hs.dataset.region];
-      hs.classList.toggle("is-hidden", !(region && regionVisible(region)));
-    });
+    $("hotspots").innerHTML = data.regions.map((region) => {
+      const { x, y, label } = horse.hotspots[region.id];
+      const radius = region.tier === "extra" ? 9 : 12;
+      return `<g class="hotspot" data-region="${region.id}" tabindex="0" role="button" aria-label="${region.name}">
+        <circle class="hit" cx="${x}" cy="${y}" r="22" />
+        <circle class="core" cx="${x}" cy="${y}" r="${radius}" fill="${systemById[region.system].color}" />
+        <text aria-hidden="true" x="${x}" y="${y - 24}" text-anchor="middle">${label}</text>
+      </g>`;
+    }).join("");
 
-    document.querySelectorAll(".chip").forEach((chip) => {
-      const region = regionById[chip.dataset.region];
-      chip.hidden = !(region && regionVisible(region));
-    });
-
-    document.querySelectorAll("[data-map-mode]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.mapMode === state.mapMode);
-    });
-  }
-
-  function renderHotspots() {
-    els.hotspots.innerHTML = data.regions
-      .map((region) => {
-        const pos = hotspotPos[region.id];
-        if (!pos) return "";
-        const color = systemColor(region.system);
-        const extra = region.tier === "extra" ? "is-extra" : "";
-        const rRing = region.tier === "extra" ? 16 : 22;
-        const rCore = region.tier === "extra" ? 9 : 12;
-        return `
-          <g class="hotspot ${extra}" data-region="${region.id}" data-system="${region.system}" data-tier="${region.tier || "core"}" tabindex="0" role="button" aria-label="${region.name}">
-            <circle class="ring" cx="${pos.x}" cy="${pos.y}" r="${rRing}" stroke="${color}" />
-            <circle class="core" cx="${pos.x}" cy="${pos.y}" r="${rCore}" fill="${color}" />
-            <text x="${pos.x}" y="${pos.y - (region.tier === "extra" ? 24 : 30)}" text-anchor="middle">${pos.label}</text>
-          </g>`;
-      })
-      .join("");
-
-    els.hotspots.querySelectorAll(".hotspot").forEach((node) => {
-      node.addEventListener("click", () => selectRegion(node.dataset.region));
-      node.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          selectRegion(node.dataset.region);
+    document.querySelectorAll(".hotspot").forEach((spot) => {
+      spot.addEventListener("click", () => selectRegion(spot.dataset.region));
+      spot.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectRegion(spot.dataset.region);
         }
       });
     });
-    applyVisibility();
-  }
-
-  function renderChips() {
-    els.regionChips.innerHTML = data.regions
-      .map((r) => {
-        const color = systemColor(r.system);
-        const mark = r.tier === "extra" ? " ·" : "";
-        return `<button type="button" class="chip" data-region="${r.id}" data-system="${r.system}" data-tier="${r.tier || "core"}" style="--sys:${color}">${r.name}${mark}</button>`;
-      })
-      .join("");
-
-    els.regionChips.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => selectRegion(chip.dataset.region));
-    });
-    applyVisibility();
-  }
-
-  function filterBySystem(systemId) {
-    state.activeSystem = systemId;
-    document.querySelectorAll(".system-btn").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.system === systemId);
-    });
-    applyVisibility();
-
-    if (systemId !== "all") {
-      const first = data.regions.find((r) => r.system === systemId && regionVisible(r));
-      if (first) selectRegion(first.id);
-    }
-  }
-
-  function setMapMode(mode) {
-    state.mapMode = mode;
-    applyVisibility();
-    if (state.activeRegion) {
-      const current = regionById[state.activeRegion];
-      if (current && !regionVisible(current)) {
-        const first = data.regions.find((r) => regionVisible(r));
-        if (first) selectRegion(first.id);
-        else {
-          state.activeRegion = null;
-          document.getElementById("nervePathways").innerHTML = "";
-          els.detailCard.innerHTML =
-            '<p class="detail-placeholder">Byt till Full karta eller välj ett synligt område.</p>';
-        }
-      }
-    }
+    renderMap();
   }
 
   function selectRegion(id) {
-    const region = regionById[id];
-    if (!region) return;
     state.activeRegion = id;
-
-    document.querySelectorAll(".hotspot").forEach((hs) => {
-      hs.classList.toggle("is-active", hs.dataset.region === id);
+    $("regionSelect").value = id;
+    document.querySelectorAll(".hotspot").forEach((spot) => {
+      const active = spot.dataset.region === id;
+      spot.classList.toggle("is-active", active);
+      spot.setAttribute("aria-pressed", String(active));
     });
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.classList.toggle("is-active", chip.dataset.region === id);
-    });
 
-    showPathways(id, systemColor(region.system));
-    renderDetail(region, els.detailCard);
-  }
-
-  function showPathways(regionId, color) {
-    const layer = document.getElementById("nervePathways");
-    const spine = document.getElementById("spinePath");
-    if (!layer) return;
-    layer.innerHTML = horse.pathwaysMarkup(regionId, color);
-    if (spine) spine.style.opacity = regionId ? "0.08" : "0.22";
+    const region = regionById[id];
+    $("spinePath").style.opacity = region ? "0.12" : "0.55";
+    $("nervePathways").innerHTML = region ? horse.pathwaysMarkup(id, systemById[region.system].color) : "";
+    $("readRegion").hidden = !region;
+    if (region) renderDetail(region, $("detailCard"));
+    else $("detailCard").innerHTML = '<p class="detail-placeholder">Välj Full karta för att se fler områden.</p>';
   }
 
   function renderDetail(region, target) {
@@ -230,14 +127,9 @@
       .join("");
     target.style.setProperty("--sys", color);
     target.innerHTML = `
-      <p class="detail-system"><span style="width:8px;height:8px;border-radius:50%;background:${color};display:inline-block"></span>${sys.short} · ${sys.name}</p>
-      <h3>${region.name}</h3>
+      <p class="detail-system">${sys.short} · ${sys.name}</p>
+      <h3 tabindex="-1">${region.name}</h3>
       <p class="detail-latin">${region.latin}</p>
-      <div class="detail-block detail-pathways">
-        <h4>Nervbanor (syns på hästen)</h4>
-        <p>${region.pathways || ""}</p>
-        ${pathLines ? `<ul class="pathway-list">${pathLines}</ul>` : ""}
-      </div>
       <div class="detail-block">
         <h4>Var sitter den?</h4>
         <p>${region.location}</p>
@@ -245,6 +137,11 @@
       <div class="detail-block">
         <h4>Funktion</h4>
         <p>${region.function}</p>
+      </div>
+      <div class="detail-block detail-pathways">
+        <h4>Nervbanor</h4>
+        <p>${region.pathways}</p>
+        ${pathLines ? `<ul>${pathLines}</ul>` : ""}
       </div>
       <div class="detail-block">
         <h4>Viktiga delar</h4>
@@ -262,326 +159,283 @@
     `;
   }
 
-  /* Tour */
   function renderTour() {
     const id = data.tour[state.tourIndex];
     const region = regionById[id];
+    const step = state.tourIndex + 1;
     const total = data.tour.length;
-    const progress = ((state.tourIndex + 1) / total) * 100;
 
-    els.tourBar.style.width = `${progress}%`;
-    els.tourStepLabel.textContent = `Steg ${state.tourIndex + 1} av ${total}`;
-    els.tourPrev.disabled = state.tourIndex === 0;
-    els.tourNext.textContent = state.tourIndex === total - 1 ? "Till quiz" : "Nästa";
+    $("tourBar").max = total;
+    $("tourBar").value = step;
+    $("tourStepLabel").textContent = `Steg ${step} av ${total}`;
+    $("tourPrev").disabled = step === 1;
+    $("tourNext").textContent = step === total ? "Till quiz" : "Nästa steg";
 
-    renderDetail(region, els.tourContent);
-
-    const color = systemColor(region.system);
-    els.tourMapHost.innerHTML = horse.mapWithSpot(id, color);
+    renderDetail(region, $("tourContent"));
+    $("tourMapHost").innerHTML = horse.mapWithSpot(id, systemById[region.system].color);
   }
 
-  function mountHorseArt() {
-    const sil = document.getElementById("horseSilhouette");
-    const spine = document.getElementById("spinePath");
-    if (sil) sil.innerHTML = horse.silhouette();
-    if (spine) spine.setAttribute("d", horse.spinePath);
-
-    const rail = document.querySelector(".system-rail");
-    const hint = document.querySelector(".rail-hint");
-    if (rail && hint && data.overviewNote && !rail.querySelector(".rail-overview")) {
-      const note = document.createElement("p");
-      note.className = "rail-overview";
-      note.textContent = data.overviewNote;
-      rail.insertBefore(note, hint);
+  function changeTourStep(direction) {
+    const index = state.tourIndex + direction;
+    if (index >= data.tour.length) navigate("quiz");
+    else if (index >= 0) {
+      state.tourIndex = index;
+      renderTour();
+      document.querySelector("#tourContent h3").focus({ preventScroll: true });
+      $("tourBar").scrollIntoView({ block: "start" });
     }
   }
 
-  /* Quiz */
-  function quizzes() {
-    return data.quizzes || [];
+  function loadAttempts() {
+    const saved = {};
+    let stored;
+    try {
+      stored = JSON.parse(localStorage.getItem(quizStorageKey));
+    } catch {
+      return saved;
+    }
+
+    for (const quiz of data.quizzes) {
+      const answers = stored?.[quiz.id];
+      if (!Array.isArray(answers)) continue;
+
+      const valid = [];
+      for (const [index, answer] of answers.entries()) {
+        const question = quiz.questions[index];
+        if (!question || !Array.isArray(answer) || !answer.length ||
+            !answer.every((option) => Number.isInteger(option) && question.options[option]) ||
+            new Set(answer).size !== answer.length || (!question.multi && answer.length !== 1)) break;
+        valid.push(answer);
+      }
+      saved[quiz.id] = valid;
+    }
+    return saved;
+  }
+
+  function saveAttempts() {
+    try {
+      localStorage.setItem(quizStorageKey, JSON.stringify(attempts));
+    } catch {
+      // The current page can keep the attempt when browser storage is unavailable.
+    }
   }
 
   function currentQuiz() {
-    return quizzes().find((q) => q.id === state.quizId) || null;
+    return quizById[state.quizId];
   }
 
-  function shuffle(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i -= 1) {
+  function shuffle(items) {
+    const shuffled = items.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
-    return a;
+    return shuffled;
   }
 
   function renderQuizHome() {
     state.quizId = null;
-    state.quizDone = false;
-    state.quizAnswered = false;
-    state.quizIndex = 0;
-    state.quizScore = 0;
-    state.quizShuffled = null;
-    state.quizSelected = [];
+    $("quizTitle").textContent = "Quiz";
+    $("quizBlurb").textContent = "Välj vad du vill öva på.";
+    $("quizBack").hidden = true;
+    $("quizPlay").hidden = true;
+    $("quizPicker").hidden = false;
 
-    els.quizTitle.textContent = "Välj quiz";
-    els.quizBlurb.textContent =
-      "Fyra quiz à 24 frågor. Svaren blandas så rätt alternativ inte sitter på samma plats varje gång.";
-    els.quizProgress.textContent = "";
-    els.scorePill.textContent = "Poäng: 0";
-    els.quizNext.hidden = true;
-    els.quizCheck.hidden = true;
-    els.quizRestart.hidden = true;
-    els.quizBack.hidden = true;
-    els.quizCard.hidden = true;
-    els.quizPicker.hidden = false;
-
-    els.quizPicker.innerHTML = quizzes()
-      .map(
-        (qz) => `
-      <button type="button" class="quiz-pick" data-quiz="${qz.id}">
-        <strong>${qz.title}</strong>
-        <span>${qz.blurb}</span>
-        <span>${qz.questions.length} frågor</span>
-      </button>`
-      )
-      .join("");
-
-    els.quizPicker.querySelectorAll("[data-quiz]").forEach((btn) => {
-      btn.addEventListener("click", () => startQuiz(btn.dataset.quiz));
-    });
+    $("quizPicker").innerHTML = data.quizzes.map((quiz) => {
+      const total = quiz.questions.length;
+      const answered = attempts[quiz.id]?.length || 0;
+      let status = `${total} frågor`;
+      if (answered === total) status = "Visa senaste resultat";
+      else if (answered) status = `Fortsätt · ${answered} av ${total} besvarade`;
+      return `<button type="button" class="quiz-pick" data-quiz="${quiz.id}">
+        <strong>${quiz.title}<span aria-hidden="true">↗</span></strong>
+        <span>${quiz.blurb}</span>
+        <small>${status}</small>
+      </button>`;
+    }).join("");
   }
 
-  function startQuiz(id) {
+  function openQuiz(id) {
     state.quizId = id;
-    state.quizIndex = 0;
-    state.quizScore = 0;
-    state.quizAnswered = false;
-    state.quizDone = false;
-    state.quizSelected = [];
-    const qz = currentQuiz();
-    els.quizTitle.textContent = qz.title;
-    els.quizBlurb.textContent = qz.blurb;
-    els.quizPicker.hidden = true;
-    els.quizCard.hidden = false;
-    els.quizBack.hidden = false;
+    const quiz = currentQuiz();
+    const answers = attempts[id] ??= [];
+    state.quizIndex = answers.length;
+    $("quizTitle").textContent = quiz.title;
+    $("quizBlurb").textContent = "";
+    $("quizPicker").hidden = true;
+    $("quizPlay").hidden = false;
+    $("quizBack").hidden = false;
     renderQuizQuestion();
+  }
+
+  function isCorrect(question, selected) {
+    return question.options.every((option, index) => option.correct === selected.includes(index));
   }
 
   function renderQuizQuestion() {
-    const qz = currentQuiz();
-    if (!qz) return renderQuizHome();
+    const quiz = currentQuiz();
+    const answers = attempts[quiz.id];
+    const question = quiz.questions[state.quizIndex];
+    const total = quiz.questions.length;
+    $("quizBar").max = total;
+    $("quizBar").value = answers.length;
+    $("quizCheck").hidden = !question;
+    $("quizNext").hidden = true;
+    $("quizRestart").hidden = Boolean(question);
 
-    if (state.quizDone) {
-      const total = qz.questions.length;
-      const pct = Math.round((state.quizScore / total) * 100);
-      let praise = "Bra start — kör gärna igen och läs förklaringarna.";
-      if (pct >= 85) praise = "Utmärkt! Du har grepp om det här quizet.";
-      else if (pct >= 60) praise = "Stabilt! Repetera det du missade.";
-
-      els.quizCard.innerHTML = `
-        <div class="quiz-result">
-          <h3>Klart!</h3>
-          <p class="big-score">${state.quizScore}/${total}</p>
-          <p>${praise}</p>
-        </div>`;
-      els.quizProgress.textContent = "Resultat";
-      els.scorePill.textContent = `Poäng: ${state.quizScore}/${total}`;
-      els.quizNext.hidden = true;
-      els.quizCheck.hidden = true;
-      els.quizRestart.hidden = false;
-      els.quizBack.hidden = false;
-      return;
-    }
-
-    const item = qz.questions[state.quizIndex];
-    state.quizShuffled = shuffle(item.options);
-    state.quizSelected = [];
-    state.quizAnswered = false;
-
-    els.quizProgress.textContent = `Fråga ${state.quizIndex + 1} av ${qz.questions.length}`;
-    els.scorePill.textContent = `Poäng: ${state.quizScore}`;
-    els.quizNext.hidden = true;
-    els.quizRestart.hidden = true;
-    els.quizCheck.hidden = !item.multi;
-    els.quizBack.hidden = false;
-
-    const hint = item.multi
-      ? `<p class="quiz-hint">Flera rätta svar — markera alla som stämmer, sedan Kontrollera.</p>`
-      : `<p class="quiz-hint">Välj ett alternativ.</p>`;
-
-    els.quizCard.innerHTML = `
-      <h3>${item.q}</h3>
-      ${hint}
-      <div class="option-list">
-        ${state.quizShuffled
-          .map(
-            (opt, i) =>
-              `<button type="button" class="option" data-index="${i}">${opt.text}</button>`
-          )
-          .join("")}
-      </div>`;
-
-    els.quizCard.querySelectorAll(".option").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.index);
-        if (item.multi) toggleMulti(idx, btn);
-        else gradeSingle(idx);
-      });
-    });
-  }
-
-  function toggleMulti(index, btn) {
-    if (state.quizAnswered) return;
-    if (state.quizSelected.includes(index)) {
-      state.quizSelected = state.quizSelected.filter((i) => i !== index);
-      btn.classList.remove("is-selected");
+    if (question) {
+      $("quizProgress").textContent = `Fråga ${state.quizIndex + 1} av ${total}`;
+      $("quizCheck").disabled = true;
+      const options = shuffle(question.options.map((option, index) => ({ ...option, index })));
+      const hint = question.multi ? "Markera alla alternativ som stämmer." : "Välj ett alternativ.";
+      $("quizCard").innerHTML = `
+        <h3 id="questionTitle" tabindex="-1">${question.q}</h3>
+        <p class="quiz-hint" id="questionHint">${hint}</p>
+        <fieldset class="option-list" aria-labelledby="questionTitle" aria-describedby="questionHint">
+          ${options.map((option) => `
+            <label class="option">
+              <input type="${question.multi ? "checkbox" : "radio"}" name="answer" value="${option.index}" />
+              <span>${option.text}</span>
+            </label>`).join("")}
+        </fieldset>`;
     } else {
-      state.quizSelected.push(index);
-      btn.classList.add("is-selected");
+      renderQuizResult(quiz, answers);
     }
+
+    focusInView($("questionTitle"));
   }
 
-  function gradeSingle(index) {
-    if (state.quizAnswered) return;
-    state.quizAnswered = true;
-    const item = currentQuiz().questions[state.quizIndex];
-    const buttons = els.quizCard.querySelectorAll(".option");
-
-    buttons.forEach((btn) => {
-      btn.disabled = true;
-      const i = Number(btn.dataset.index);
-      const opt = state.quizShuffled[i];
-      if (opt.correct) btn.classList.add("is-correct");
-      if (i === index && !opt.correct) btn.classList.add("is-wrong");
+  function renderQuizResult(quiz, answers) {
+    const missed = quiz.questions.flatMap((question, index) => {
+      const selected = answers[index];
+      if (isCorrect(question, selected)) return [];
+      const given = selected.map((option) => question.options[option].text).join(", ");
+      const correct = question.options.filter((option) => option.correct).map((option) => option.text).join(", ");
+      return [`<li><strong>${question.q}</strong>
+        <p>Ditt svar: ${given}</p>
+        <p>Rätt svar: ${correct}</p>
+        <p>${question.explain}</p>
+      </li>`];
     });
 
-    if (state.quizShuffled[index].correct) state.quizScore += 1;
-    finishQuestion(item);
+    const total = quiz.questions.length;
+    $("quizProgress").textContent = `${total} av ${total} besvarade`;
+    $("quizCard").innerHTML = `<div class="quiz-result">
+      <h3 id="questionTitle" tabindex="-1">Resultat</h3>
+      <p class="big-score">${total - missed.length} av ${total} rätt</p>
+      ${missed.length ? `
+        <details class="quiz-review">
+          <summary>Repetera missade frågor (${missed.length})</summary>
+          <ol>${missed.join("")}</ol>
+        </details>` : "<p>Alla svar rätt!</p>"}
+    </div>`;
   }
 
-  function gradeMulti() {
-    if (state.quizAnswered) return;
-    const item = currentQuiz().questions[state.quizIndex];
-    if (!item.multi) return;
-    if (!state.quizSelected.length) return;
+  function gradeAnswer(event) {
+    event.preventDefault();
+    const quiz = currentQuiz();
+    const question = quiz?.questions[state.quizIndex];
+    if (!question || attempts[quiz.id].length !== state.quizIndex) return;
+    const selected = new FormData(event.currentTarget).getAll("answer").map(Number);
+    if (!selected.length) return;
 
-    state.quizAnswered = true;
-    const correctIdx = state.quizShuffled
-      .map((o, i) => (o.correct ? i : -1))
-      .filter((i) => i >= 0);
-    const selected = state.quizSelected.slice().sort((a, b) => a - b);
-    const expected = correctIdx.slice().sort((a, b) => a - b);
-    const ok =
-      selected.length === expected.length &&
-      selected.every((v, i) => v === expected[i]);
+    const correct = isCorrect(question, selected);
+    attempts[quiz.id].push(selected);
+    saveAttempts();
 
-    const buttons = els.quizCard.querySelectorAll(".option");
-    buttons.forEach((btn) => {
-      btn.disabled = true;
-      const i = Number(btn.dataset.index);
-      const opt = state.quizShuffled[i];
-      if (opt.correct) btn.classList.add("is-correct");
-      if (state.quizSelected.includes(i) && !opt.correct) btn.classList.add("is-wrong");
+    $("quizCard").querySelectorAll(".option").forEach((label) => {
+      const input = label.querySelector("input");
+      const option = question.options[Number(input.value)];
+      input.disabled = true;
+      if (option.correct || input.checked) {
+        label.classList.add(option.correct ? "is-correct" : "is-wrong");
+        const note = document.createElement("small");
+        note.textContent = option.correct
+          ? (input.checked ? "Ditt svar · rätt" : "Rätt alternativ")
+          : "Ditt svar · fel";
+        label.querySelector("span").append(note);
+      }
     });
 
-    if (ok) state.quizScore += 1;
-    els.quizCheck.hidden = true;
-    finishQuestion(item);
+    $("quizCard").insertAdjacentHTML("beforeend", `
+      <div class="explain${correct ? "" : " is-wrong"}">
+        <h4 id="quizFeedback" tabindex="-1">${correct ? "Rätt!" : "Inte riktigt"}</h4>
+        <p>${question.explain}</p>
+      </div>`);
+    $("quizBar").value = attempts[quiz.id].length;
+    $("quizCheck").hidden = true;
+    $("quizNext").hidden = false;
+    $("quizNext").textContent = attempts[quiz.id].length === quiz.questions.length ? "Se resultat" : "Nästa fråga";
+    focusInView($("quizFeedback"));
   }
 
-  function finishQuestion(item) {
-    els.scorePill.textContent = `Poäng: ${state.quizScore}`;
-    const explain = document.createElement("p");
-    explain.className = "explain";
-    explain.textContent = item.explain;
-    els.quizCard.appendChild(explain);
-    els.quizNext.hidden = false;
-    const qz = currentQuiz();
-    els.quizNext.textContent =
-      state.quizIndex >= qz.questions.length - 1 ? "Se resultat" : "Nästa fråga";
-  }
-
-  function nextQuiz() {
-    const qz = currentQuiz();
-    if (!qz) return;
-    if (state.quizIndex >= qz.questions.length - 1) {
-      state.quizDone = true;
-      renderQuizQuestion();
-      return;
-    }
-    state.quizIndex += 1;
-    renderQuizQuestion();
-  }
-
-  function restartQuiz() {
-    if (!state.quizId) {
-      renderQuizHome();
-      return;
-    }
-    startQuiz(state.quizId);
-  }
-
-  /* Glossary */
-  function renderGlossary(filter = "") {
-    const q = filter.trim().toLowerCase();
-    const items = data.glossary.filter(
-      (g) => !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)
+  function renderGlossary() {
+    const query = $("glossarySearch").value.trim().toLocaleLowerCase("sv");
+    const items = data.glossary.filter((entry) =>
+      `${entry.term} ${entry.def}`.toLocaleLowerCase("sv").includes(query)
     );
-    els.glossaryList.innerHTML = items
-      .map((g) => `<li><strong>${g.term}</strong><p>${g.def}</p></li>`)
+    $("glossaryCount").textContent = items.length ? `${items.length} begrepp` : "Inga begrepp matchar sökningen.";
+    $("glossaryList").innerHTML = items
+      .map((entry) => `<li><strong>${entry.term}</strong><p>${entry.def}</p></li>`)
       .join("");
   }
 
-  /* Events */
-  document.querySelectorAll("[data-nav]").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      showPanel(btn.dataset.nav);
+  document.querySelectorAll("[data-nav]").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      navigate(button.dataset.nav);
     });
   });
+  window.addEventListener("popstate", () => showPanel(location.hash.slice(1)));
 
-  els.navToggle?.addEventListener("click", () => {
-    const open = els.nav.classList.toggle("is-open");
-    els.navToggle.setAttribute("aria-expanded", String(open));
-  });
-
-  els.systemList.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-system]");
-    if (btn) filterBySystem(btn.dataset.system);
-  });
-
-  document.querySelectorAll("[data-map-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => setMapMode(btn.dataset.mapMode));
-  });
-
-  els.tourPrev.addEventListener("click", () => {
-    if (state.tourIndex > 0) {
-      state.tourIndex -= 1;
-      renderTour();
+  $("systemList").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-system]");
+    if (button) {
+      state.activeSystem = button.dataset.system;
+      renderMap();
     }
   });
-
-  els.tourNext.addEventListener("click", () => {
-    if (state.tourIndex >= data.tour.length - 1) {
-      showPanel("quiz");
-      return;
-    }
-    state.tourIndex += 1;
-    renderTour();
+  document.querySelectorAll("[data-map-mode]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.mapMode = button.dataset.mapMode;
+      renderMap();
+    });
   });
-
-  els.quizNext.addEventListener("click", nextQuiz);
-  els.quizCheck.addEventListener("click", gradeMulti);
-  els.quizRestart.addEventListener("click", restartQuiz);
-  els.quizBack.addEventListener("click", renderQuizHome);
-  els.glossarySearch.addEventListener("input", () => {
-    renderGlossary(els.glossarySearch.value);
+  $("regionSelect").addEventListener("change", (event) => selectRegion(event.target.value));
+  $("readRegion").addEventListener("click", () => {
+    const heading = document.querySelector("#detailCard h3");
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start" });
   });
+  $("tourPrev").addEventListener("click", () => changeTourStep(-1));
+  $("tourNext").addEventListener("click", () => changeTourStep(1));
 
-  /* Init */
-  mountHorseArt();
-  renderSystems();
-  renderHotspots();
-  renderChips();
-  showPanel("hero");
+  $("quizPicker").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-quiz]");
+    if (button) openQuiz(button.dataset.quiz);
+  });
+  $("quizForm").addEventListener("change", () => {
+    $("quizCheck").disabled = !$("quizForm").querySelector("input:checked");
+  });
+  $("quizForm").addEventListener("submit", gradeAnswer);
+  $("quizNext").addEventListener("click", () => {
+    state.quizIndex = attempts[state.quizId].length;
+    renderQuizQuestion();
+  });
+  $("quizBack").addEventListener("click", () => {
+    renderQuizHome();
+    focusInView($("quizTitle"));
+  });
+  $("quizRestart").addEventListener("click", () => {
+    attempts[state.quizId] = [];
+    saveAttempts();
+    openQuiz(state.quizId);
+  });
+  $("glossarySearch").addEventListener("input", renderGlossary);
+
+  mountMap();
+  renderTour();
+  renderQuizHome();
+  renderGlossary();
+  showPanel(location.hash.slice(1), false);
 })();
