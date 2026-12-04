@@ -125,6 +125,21 @@ window.mountAnatomy = ({ focusInView, shuffle, openRegion }) => {
     <div class="cord-layout">
       <figure class="cord-figure">
         <svg viewBox="0 0 540 330" class="cord-diagram" role="group" aria-label="Schematisk tvärsektion av ryggmärgen, dorsalt uppåt och ventralt nedåt">
+          <defs>
+            <filter id="cord-selection" filterUnits="userSpaceOnUse" x="0" y="0" width="540" height="330">
+              <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="outer"/>
+              <feFlood flood-color="#80542d"/>
+              <feComposite in2="outer" operator="in" result="border"/>
+              <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="inner"/>
+              <feFlood flood-color="#ebcf9a"/>
+              <feComposite in2="inner" operator="in" result="ring"/>
+              <feMerge>
+                <feMergeNode in="border"/>
+                <feMergeNode in="ring"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
           <text x="146" y="24" text-anchor="middle">Dorsalt</text>
           <text x="146" y="317" text-anchor="middle">Ventralt</text>
           <path data-cord-part="white" fill="#ece7d9" stroke="#847d6b" stroke-width="2"
@@ -140,10 +155,10 @@ window.mountAnatomy = ({ focusInView, shuffle, openRegion }) => {
           <path data-cord-part="mixed" fill="none" stroke="#42715b" stroke-width="10" stroke-linecap="round" d="M391 164 L448 164"/>
           <path data-cord-part="branches" fill="none" stroke="#42715b" stroke-width="8" stroke-linecap="round"
             d="M448 164 Q475 145 494 115 M448 164 Q470 184 510 203"/>
-          <path fill="none" stroke="#426881" stroke-width="3" stroke-linejoin="round" d="M301 84 L289 89 L301 94" />
-          <path fill="none" stroke="#a45736" stroke-width="3" stroke-linejoin="round" d="M318 225 L330 219 L317 215" />
+          <path fill="none" stroke="#426881" stroke-width="3" stroke-linejoin="round" pointer-events="none" d="M301 84 L289 89 L301 94" />
+          <path fill="none" stroke="#a45736" stroke-width="3" stroke-linejoin="round" pointer-events="none" d="M318 225 L330 219 L317 215" />
         </svg>
-        <figcaption>Ena sidan av nervrötterna visas. Blå pil visar känsel in, kopparfärgad pil visar motorik ut.</figcaption>
+        <figcaption>Guldkonturen visar vald del. Blå pil visar känsel in, kopparfärgad pil visar motorik ut.</figcaption>
       </figure>
       <div>
         <div class="cord-options" role="group" aria-label="Delar i ryggmärgens tvärsnitt">

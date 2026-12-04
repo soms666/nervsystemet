@@ -53,10 +53,32 @@ async (desktop) => {
 
     await page.goto(new URL("#ryggmarg", base).href);
     for (const part of anatomy.cordParts) {
+      const diagram = page.locator(".cord-diagram");
+      const shape = diagram.locator('[data-cord-part="' + part.id + '"]');
+      const stroke = await shape.evaluate((element) => getComputedStyle(element).stroke);
       await tap(part.name);
       const highlighted = page.locator(".cord-diagram .is-focused");
       assert(await highlighted.getAttribute("data-cord-part") === part.id, "Fel struktur i tvärsnittet");
       assert(await page.locator("#cordDetail h4").textContent() === part.name, "Fel förklaring till strukturen");
+      assert(await shape.evaluate((element) => getComputedStyle(element).stroke) === stroke, "Delens färg ska vara läsbar även när den markeras");
+      const screenshot = await diagram.screenshot();
+      const outlinePixels = await page.evaluate(async (png) => {
+        const image = new Image();
+        image.src = "data:image/png;base64," + png;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        const context = canvas.getContext("2d");
+        context.drawImage(image, 0, 0);
+        const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+        let count = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (pixels[i] === 235 && pixels[i + 1] === 207 && pixels[i + 2] === 154) count++;
+        }
+        return count;
+      }, screenshot.toString("base64"));
+      assert(outlinePixels > 20, "Guldkonturen ska synas runt " + part.name);
     }
     await page.locator('[data-cord-part="ganglion"]').tap();
     assert(await page.locator('[data-cord-select="ganglion"]').getAttribute("aria-pressed") === "true", "Bilden och reglagen ska vara synkade");

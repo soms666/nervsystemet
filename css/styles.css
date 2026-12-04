@@ -655,10 +655,7 @@ progress::-moz-progress-bar { background: var(--forest-light); border-radius: 99
 .cord-diagram { display: block; width: 100%; background: #f7f5ee; border-radius: 9px; }
 .cord-diagram text { font: 600 22px var(--body); fill: var(--ink); }
 .cord-diagram [data-cord-part] { cursor: pointer; }
-.cord-diagram [data-cord-part]:hover,
-.cord-diagram .is-focused { filter: drop-shadow(0 0 5px #b77939c2); }
-.cord-diagram [data-cord-part="white"].is-focused,
-.cord-diagram [data-cord-part="gray"].is-focused { stroke: #8d521e; stroke-width: 4; }
+.cord-diagram .is-focused { filter: url(#cord-selection); }
 .cord-figure figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; }
 .cord-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; }
 .cord-options button { padding-inline: 0.4rem; }
