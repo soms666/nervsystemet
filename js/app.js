@@ -13,10 +13,13 @@
     mapMode: "full",
     activeRegion: null,
     tourIndex: 0,
+    quizId: null,
     quizIndex: 0,
     quizScore: 0,
     quizAnswered: false,
     quizDone: false,
+    quizShuffled: null,
+    quizSelected: [],
   };
 
   const els = {
@@ -36,10 +39,15 @@
     tourPrev: document.getElementById("tourPrev"),
     tourNext: document.getElementById("tourNext"),
     quizCard: document.getElementById("quizCard"),
+    quizPicker: document.getElementById("quizPicker"),
+    quizTitle: document.getElementById("quizTitle"),
+    quizBlurb: document.getElementById("quizBlurb"),
     quizProgress: document.getElementById("quizProgress"),
     scorePill: document.getElementById("scorePill"),
     quizNext: document.getElementById("quizNext"),
+    quizCheck: document.getElementById("quizCheck"),
     quizRestart: document.getElementById("quizRestart"),
+    quizBack: document.getElementById("quizBack"),
     glossaryList: document.getElementById("glossaryList"),
     glossarySearch: document.getElementById("glossarySearch"),
   };
@@ -58,9 +66,7 @@
     els.navToggle?.setAttribute("aria-expanded", "false");
 
     if (name === "tour") renderTour();
-    if (name === "quiz" && state.quizDone === false && state.quizIndex === 0 && !state.quizAnswered) {
-      renderQuiz();
-    }
+    if (name === "quiz") renderQuizHome();
     if (name === "glossary") renderGlossary();
   }
 
@@ -294,13 +300,86 @@
   }
 
   /* Quiz */
-  function renderQuiz() {
+  function quizzes() {
+    return data.quizzes || [];
+  }
+
+  function currentQuiz() {
+    return quizzes().find((q) => q.id === state.quizId) || null;
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function renderQuizHome() {
+    state.quizId = null;
+    state.quizDone = false;
+    state.quizAnswered = false;
+    state.quizIndex = 0;
+    state.quizScore = 0;
+    state.quizShuffled = null;
+    state.quizSelected = [];
+
+    els.quizTitle.textContent = "Välj quiz";
+    els.quizBlurb.textContent =
+      "Fyra quiz à 24 frågor. Svaren blandas så rätt alternativ inte sitter på samma plats varje gång.";
+    els.quizProgress.textContent = "";
+    els.scorePill.textContent = "Poäng: 0";
+    els.quizNext.hidden = true;
+    els.quizCheck.hidden = true;
+    els.quizRestart.hidden = true;
+    els.quizBack.hidden = true;
+    els.quizCard.hidden = true;
+    els.quizPicker.hidden = false;
+
+    els.quizPicker.innerHTML = quizzes()
+      .map(
+        (qz) => `
+      <button type="button" class="quiz-pick" data-quiz="${qz.id}">
+        <strong>${qz.title}</strong>
+        <span>${qz.blurb}</span>
+        <span>${qz.questions.length} frågor</span>
+      </button>`
+      )
+      .join("");
+
+    els.quizPicker.querySelectorAll("[data-quiz]").forEach((btn) => {
+      btn.addEventListener("click", () => startQuiz(btn.dataset.quiz));
+    });
+  }
+
+  function startQuiz(id) {
+    state.quizId = id;
+    state.quizIndex = 0;
+    state.quizScore = 0;
+    state.quizAnswered = false;
+    state.quizDone = false;
+    state.quizSelected = [];
+    const qz = currentQuiz();
+    els.quizTitle.textContent = qz.title;
+    els.quizBlurb.textContent = qz.blurb;
+    els.quizPicker.hidden = true;
+    els.quizCard.hidden = false;
+    els.quizBack.hidden = false;
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const qz = currentQuiz();
+    if (!qz) return renderQuizHome();
+
     if (state.quizDone) {
-      const total = data.quiz.length;
+      const total = qz.questions.length;
       const pct = Math.round((state.quizScore / total) * 100);
       let praise = "Bra start — kör gärna igen och läs förklaringarna.";
-      if (pct >= 85) praise = "Utmärkt! Du har grepp om helheten.";
-      else if (pct >= 60) praise = "Stabilt! Repetera de områden du missade.";
+      if (pct >= 85) praise = "Utmärkt! Du har grepp om det här quizet.";
+      else if (pct >= 60) praise = "Stabilt! Repetera det du missade.";
 
       els.quizCard.innerHTML = `
         <div class="quiz-result">
@@ -311,75 +390,138 @@
       els.quizProgress.textContent = "Resultat";
       els.scorePill.textContent = `Poäng: ${state.quizScore}/${total}`;
       els.quizNext.hidden = true;
+      els.quizCheck.hidden = true;
       els.quizRestart.hidden = false;
+      els.quizBack.hidden = false;
       return;
     }
 
-    const item = data.quiz[state.quizIndex];
-    els.quizProgress.textContent = `Fråga ${state.quizIndex + 1} av ${data.quiz.length}`;
+    const item = qz.questions[state.quizIndex];
+    state.quizShuffled = shuffle(item.options);
+    state.quizSelected = [];
+    state.quizAnswered = false;
+
+    els.quizProgress.textContent = `Fråga ${state.quizIndex + 1} av ${qz.questions.length}`;
     els.scorePill.textContent = `Poäng: ${state.quizScore}`;
     els.quizNext.hidden = true;
     els.quizRestart.hidden = true;
-    state.quizAnswered = false;
+    els.quizCheck.hidden = !item.multi;
+    els.quizBack.hidden = false;
+
+    const hint = item.multi
+      ? `<p class="quiz-hint">Flera rätta svar — markera alla som stämmer, sedan Kontrollera.</p>`
+      : `<p class="quiz-hint">Välj ett alternativ.</p>`;
 
     els.quizCard.innerHTML = `
       <h3>${item.q}</h3>
+      ${hint}
       <div class="option-list">
-        ${item.options
+        ${state.quizShuffled
           .map(
             (opt, i) =>
-              `<button type="button" class="option" data-index="${i}">${opt}</button>`
+              `<button type="button" class="option" data-index="${i}">${opt.text}</button>`
           )
           .join("")}
       </div>`;
 
     els.quizCard.querySelectorAll(".option").forEach((btn) => {
-      btn.addEventListener("click", () => answerQuiz(Number(btn.dataset.index)));
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.index);
+        if (item.multi) toggleMulti(idx, btn);
+        else gradeSingle(idx);
+      });
     });
   }
 
-  function answerQuiz(index) {
+  function toggleMulti(index, btn) {
+    if (state.quizAnswered) return;
+    if (state.quizSelected.includes(index)) {
+      state.quizSelected = state.quizSelected.filter((i) => i !== index);
+      btn.classList.remove("is-selected");
+    } else {
+      state.quizSelected.push(index);
+      btn.classList.add("is-selected");
+    }
+  }
+
+  function gradeSingle(index) {
     if (state.quizAnswered) return;
     state.quizAnswered = true;
-    const item = data.quiz[state.quizIndex];
+    const item = currentQuiz().questions[state.quizIndex];
     const buttons = els.quizCard.querySelectorAll(".option");
 
     buttons.forEach((btn) => {
       btn.disabled = true;
       const i = Number(btn.dataset.index);
-      if (i === item.answer) btn.classList.add("is-correct");
-      if (i === index && index !== item.answer) btn.classList.add("is-wrong");
+      const opt = state.quizShuffled[i];
+      if (opt.correct) btn.classList.add("is-correct");
+      if (i === index && !opt.correct) btn.classList.add("is-wrong");
     });
 
-    if (index === item.answer) state.quizScore += 1;
-    els.scorePill.textContent = `Poäng: ${state.quizScore}`;
+    if (state.quizShuffled[index].correct) state.quizScore += 1;
+    finishQuestion(item);
+  }
 
+  function gradeMulti() {
+    if (state.quizAnswered) return;
+    const item = currentQuiz().questions[state.quizIndex];
+    if (!item.multi) return;
+    if (!state.quizSelected.length) return;
+
+    state.quizAnswered = true;
+    const correctIdx = state.quizShuffled
+      .map((o, i) => (o.correct ? i : -1))
+      .filter((i) => i >= 0);
+    const selected = state.quizSelected.slice().sort((a, b) => a - b);
+    const expected = correctIdx.slice().sort((a, b) => a - b);
+    const ok =
+      selected.length === expected.length &&
+      selected.every((v, i) => v === expected[i]);
+
+    const buttons = els.quizCard.querySelectorAll(".option");
+    buttons.forEach((btn) => {
+      btn.disabled = true;
+      const i = Number(btn.dataset.index);
+      const opt = state.quizShuffled[i];
+      if (opt.correct) btn.classList.add("is-correct");
+      if (state.quizSelected.includes(i) && !opt.correct) btn.classList.add("is-wrong");
+    });
+
+    if (ok) state.quizScore += 1;
+    els.quizCheck.hidden = true;
+    finishQuestion(item);
+  }
+
+  function finishQuestion(item) {
+    els.scorePill.textContent = `Poäng: ${state.quizScore}`;
     const explain = document.createElement("p");
     explain.className = "explain";
     explain.textContent = item.explain;
     els.quizCard.appendChild(explain);
-
     els.quizNext.hidden = false;
+    const qz = currentQuiz();
     els.quizNext.textContent =
-      state.quizIndex === data.quiz.length - 1 ? "Se resultat" : "Nästa fråga";
+      state.quizIndex >= qz.questions.length - 1 ? "Se resultat" : "Nästa fråga";
   }
 
   function nextQuiz() {
-    if (state.quizIndex >= data.quiz.length - 1) {
+    const qz = currentQuiz();
+    if (!qz) return;
+    if (state.quizIndex >= qz.questions.length - 1) {
       state.quizDone = true;
-      renderQuiz();
+      renderQuizQuestion();
       return;
     }
     state.quizIndex += 1;
-    renderQuiz();
+    renderQuizQuestion();
   }
 
   function restartQuiz() {
-    state.quizIndex = 0;
-    state.quizScore = 0;
-    state.quizAnswered = false;
-    state.quizDone = false;
-    renderQuiz();
+    if (!state.quizId) {
+      renderQuizHome();
+      return;
+    }
+    startQuiz(state.quizId);
   }
 
   /* Glossary */
@@ -424,7 +566,6 @@
 
   els.tourNext.addEventListener("click", () => {
     if (state.tourIndex >= data.tour.length - 1) {
-      restartQuiz();
       showPanel("quiz");
       return;
     }
@@ -433,7 +574,9 @@
   });
 
   els.quizNext.addEventListener("click", nextQuiz);
+  els.quizCheck.addEventListener("click", gradeMulti);
   els.quizRestart.addEventListener("click", restartQuiz);
+  els.quizBack.addEventListener("click", renderQuizHome);
   els.glossarySearch.addEventListener("input", () => {
     renderGlossary(els.glossarySearch.value);
   });
