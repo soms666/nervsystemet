@@ -131,7 +131,7 @@ window.NERVDATA = {
       ],
       tip: "Minns vagus som ‘bromsen’ — parasympatikus via kranialnerv X.",
       pathways:
-        "Kranialnerverna strålar från hjärnstammen till öga, mule, käke, öra — och vagus fortsätter långt ner i halsen till organen.",
+        "Kartan visar exempel från ögat, luktslemhinnan, ansiktet, käken och innerörat. De flesta kranialnerver ansluter till hjärnstammen. Vagus fortsätter genom halsen till bröst och buk.",
     },
     {
       id: "spinalnerver",
@@ -197,7 +197,7 @@ window.NERVDATA = {
       ],
       tip: "När frambenet ‘inte lyder’ — tänk plexus och särskilt radialnerven.",
       pathways:
-        "Nerver från halsryggmärgen flätas i bogområdet (plexus) och fortsätter som namngivna nerver ner i frambenet — t.ex. radialnerven.",
+        "Nervrötter från nedre halsen och främre bröstregionen bildar en nervfläta djupt vid bogen. Därifrån går bland annat radialis, medianus och ulnaris ut i frambenet.",
     },
     {
       id: "plexus-bakben",
@@ -348,9 +348,9 @@ window.NERVDATA = {
       id: "cauda-equina",
       name: "Cauda equina",
       latin: "Cauda equina",
-      system: "cns",
+      system: "pns",
       tier: "extra",
-      location: "I slutet av ryggmärgen / kors-svansområdet — ‘hästsvansen’ av nervrötter.",
+      location: "I kotkanalen vid ryggmärgens slut i korsregionen.",
       function:
         "Bundlar av spinalnervrötter som fortsätter efter att ryggmärgen smalnat av; försörjer bakdel och bäcken.",
       parts: [
@@ -365,7 +365,7 @@ window.NERVDATA = {
       ],
       tip: "Cauda equina = nervrötter längst bak, inte ‘hela’ ryggmärgen.",
       pathways:
-        "Rötterna går ut mot bäcken, svans och bakbenets nervflätor.",
+        "De långa rötterna löper i kotkanalen vid och bakom ryggmärgens slut. De lämnar kanalen som spinalnerver mot bland annat bäcken och svans.",
     },
     {
       id: "meninger",
@@ -434,7 +434,7 @@ window.NERVDATA = {
       ],
       tip: "Radial = sträcka och stå på frambenet.",
       pathways:
-        "Från halsrygg → plexus → radialnervens bana ner i frambenet.",
+        "Radialis går från plexus runt överarmen, med grenar till triceps och vidare till underarmens sträckmuskler.",
     },
     {
       id: "n-medianus",
@@ -457,7 +457,7 @@ window.NERVDATA = {
       ],
       tip: "Medianus/ulnaris = böja + känsel distalt.",
       pathways:
-        "Från plexus ner längs frambenet, mer medialt/kaudalt än radialnerven.",
+        "Medianus och ulnaris löper på olika sidor av underarmens bakre del. Palmara grenar förmedlar känsel från delarna nedanför karpus, inklusive hoven.",
     },
     {
       id: "n-femoralis",
@@ -480,7 +480,7 @@ window.NERVDATA = {
       ],
       tip: "Femoralis = knästräckare / stå bak.",
       pathways:
-        "Från ländrygg/plexus framåt-nedåt till quadriceps och mediala bakbenet.",
+        "Femoralis går från ländplexus till quadriceps på lårets framsida. Känselgrenen n. saphenus fortsätter längs bakbenets insida.",
     },
     {
       id: "n-ischiadicus",
@@ -503,7 +503,7 @@ window.NERVDATA = {
       ],
       tip: "Ischiadicus = ‘stora bakbensstammen’.",
       pathways:
-        "Från länd-/korsplexus bakåt-nedåt i bakbenet och delar sig distalt.",
+        "Ischiadicus går bakom höftleden och delar sig i n. tibialis och n. fibularis communis. Deras grenar följer olika sidor av underbenet och hasen.",
     },
     {
       id: "enteriska",

@@ -1,453 +1,197 @@
 /**
- * Hästillustration (sidovy, huvud åt vänster) + nervpunkter + nervbanor.
+ * Schematisk sidovy, huvud åt vänster. Koordinaterna följer silhuettbilden på 1280 × 720.
+ * Anatomiska referenser finns i README.
  */
-window.HORSE_SVG = {
-  viewBox: "220 35 805 625",
-  imageSrc: "img/horse-silhouette.jpg",
+window.HORSE_SVG = (() => {
+  const cervicalCord = "M393 137 C445 145 487 198 527 234 C546 252 563 263 587 262";
+  const trunkCord = "M587 262 C662 263 729 246 788 235 C821 230 850 231 875 242";
+  const forelimbRoots = "M552 252 C547 271 537 292 525 310 M575 261 C567 280 550 299 525 310";
+  const radialNerve = "M525 310 C547 327 555 351 541 374 C537 381 532 384 529 391";
+  const medianNerve = "M525 310 C529 339 551 351 552 386 C555 402 553 418 553 437";
+  const ulnarNerve = "M525 310 C549 328 566 352 564 381 C564 404 565 425 565 448";
+  const palmarNerves = "M553 437 C552 463 539 487 537 524 C537 551 539 577 532 597 C529 603 527 609 524 614";
+  const hindlimbRoots = "M798 233 C804 245 813 253 827 257 M837 233 C841 242 838 249 827 257";
+  const femoralNerve = "M827 257 C814 274 812 300 815 320 C816 327 817 332 818 337";
+  const sciaticNerve = "M827 257 C854 265 877 279 884 302 C890 322 884 337 879 350 C874 364 868 377 869 391";
+  const vagusNeck = "M393 137 C402 162 429 190 468 222 C495 249 512 283 528 310";
+  const vagusGut = "M528 310 C558 301 583 303 612 311 C649 322 672 335 694 350";
+  const vagusHeart = "M528 310 C548 318 562 335 572 347";
+  const sympatheticTrunk = "M528 310 C549 287 591 279 642 278 C715 271 772 252 829 251 C850 251 869 256 887 265";
+  const sympatheticGut = "M696 272 C702 290 717 302 721 316 C721 331 708 341 694 350";
 
-  hotspots: {
-    hjarnan: { x: 383, y: 135, label: "Hjärna" },
-    lillhjarnan: { x: 405, y: 168, label: "Lillhjärna" },
-    hjarnstam: { x: 395, y: 188, label: "Hjärnstam" },
-    ryggmargen: { x: 612, y: 214, label: "Ryggmärg" },
-    "cauda-equina": { x: 860, y: 300, label: "Cauda eq." },
-    meninger: { x: 540, y: 175, label: "Hinnor/CSF" },
-    kranialnerver: { x: 336, y: 126, label: "Kranial" },
-    "n-trigeminus": { x: 318, y: 175, label: "Trigeminus" },
-    spinalnerver: { x: 710, y: 253, label: "Spinal" },
-    "plexus-framben": { x: 514, y: 360, label: "Plexus fram" },
-    "n-radialis": { x: 492, y: 520, label: "Radialis" },
-    "n-medianus": { x: 545, y: 545, label: "Med/Uln" },
-    "plexus-bakben": { x: 808, y: 360, label: "Plexus bak" },
-    "n-femoralis": { x: 755, y: 500, label: "Femoralis" },
-    "n-ischiadicus": { x: 855, y: 510, label: "Ischiadicus" },
-    sympatikus: { x: 632, y: 323, label: "Sympatikus" },
-    parasympatikus: { x: 467, y: 215, label: "Parasymp." },
-    enteriska: { x: 690, y: 390, label: "Enteriska" },
-    receptorer: { x: 430, y: 455, label: "Receptorer" },
-  },
+  return {
+    viewBox: "220 35 805 625",
+    imageSrc: "img/horse-silhouette.jpg",
 
-  /** Svag översiktsbana när inget är valt */
-  spinePath: "M383 135 C460 120 540 190 612 214 C700 240 780 255 860 290",
+    hotspots: {
+      hjarnan: { x: 361, y: 111, label: "Hjärna" },
+      lillhjarnan: { x: 394, y: 113, label: "Lillhjärna" },
+      hjarnstam: { x: 393, y: 137, label: "Hjärnstam" },
+      ryggmargen: { x: 622, y: 261, label: "Ryggmärg" },
+      "cauda-equina": { x: 896, y: 251, label: "Cauda equina" },
+      meninger: { x: 682, y: 255, label: "Hinnor/CSF" },
+      kranialnerver: { x: 337, y: 142, label: "Kranialnerver" },
+      "n-trigeminus": { x: 366, y: 164, label: "Trigeminus" },
+      spinalnerver: { x: 733, y: 276, label: "Spinalnerver" },
+      "plexus-framben": { x: 525, y: 310, label: "Plexus fram" },
+      "n-radialis": { x: 529, y: 391, label: "Radialis" },
+      "n-medianus": { x: 553, y: 437, label: "Medianus/ulnaris" },
+      "plexus-bakben": { x: 827, y: 257, label: "Plexus bak" },
+      "n-femoralis": { x: 818, y: 337, label: "Femoralis" },
+      "n-ischiadicus": { x: 879, y: 350, label: "Ischiadicus" },
+      sympatikus: { x: 642, y: 278, label: "Sympatikus" },
+      parasympatikus: { x: 468, y: 222, label: "Parasympatikus" },
+      enteriska: { x: 694, y: 350, label: "Enteriska systemet" },
+      receptorer: { x: 536, y: 474, label: "Receptorer" },
+    },
 
-  /**
-   * Nervbanor per område — förenklad pedagogisk karta (inte mikroskopisk anatomi).
-   * Varje bana: d (SVG path), label, optional width.
-   */
-  pathways: {
-    hjarnan: [
-      {
-        id: "hjarnan-ned",
-        label: "Banor till ryggmärgen",
-        d: "M383 135 C430 145 500 175 560 200 C600 215 650 235 720 255 C780 275 840 300 900 340",
-      },
-      {
-        id: "hjarnan-lill",
-        label: "Mot lillhjärna / balans",
-        d: "M383 135 C400 155 410 175 405 195",
-      },
-      {
-        id: "hjarnan-sinne",
-        label: "In från syn & känsel",
-        d: "M300 160 C330 150 355 140 383 135",
-      },
-    ],
-    ryggmargen: [
-      {
-        id: "rm-huvud",
-        label: "Hjärna ↔ ryggmärg",
-        d: "M383 135 C450 125 520 170 580 200 C610 212 640 220 680 230",
-        width: 7,
-      },
-      {
-        id: "rm-stam",
-        label: "Ryggmärgens längd",
-        d: "M480 175 C540 195 600 210 680 230 C760 250 840 275 920 320",
-        width: 8,
-      },
-      {
-        id: "rm-ut-fram",
-        label: "Ut mot framben",
-        d: "M520 195 C515 250 512 320 510 430",
-      },
-      {
-        id: "rm-ut-bak",
-        label: "Ut mot bakben",
-        d: "M780 265 C790 310 800 355 808 391",
-      },
-    ],
-    kranialnerver: [
-      {
-        id: "kr-syn",
-        label: "Synnerv → öga",
-        d: "M360 145 C340 155 320 165 305 175",
-      },
-      {
-        id: "kr-lukt",
-        label: "Luktnerv → mule",
-        d: "M360 145 C330 170 300 200 280 220",
-      },
-      {
-        id: "kr-ansikte",
-        label: "Ansikte / tuggning",
-        d: "M360 145 C345 175 335 205 330 235",
-      },
-      {
-        id: "kr-ore",
-        label: "Hörsel & balans",
-        d: "M370 140 C390 130 405 125 420 120",
-      },
-      {
-        id: "kr-vagus",
-        label: "Vagus nedåt i halsen",
-        d: "M370 150 C400 180 430 220 460 280 C490 340 520 380 560 400",
-        width: 5,
-      },
-    ],
-    spinalnerver: [
-      {
-        id: "sp-stam",
-        label: "Längs kotpelaren",
-        d: "M470 170 C540 195 620 220 720 250 C800 275 870 305 930 350",
-        width: 6,
-      },
-      {
-        id: "sp-hals",
-        label: "Halssegment ut",
-        d: "M500 180 L470 230 M520 190 L490 245 M540 198 L515 255",
-      },
-      {
-        id: "sp-bost",
-        label: "Bröstsegment ut",
-        d: "M600 215 L575 270 M640 225 L620 285 M690 240 L675 300",
-      },
-      {
-        id: "sp-land",
-        label: "Länd-/kors ut",
-        d: "M760 260 L745 320 M800 275 L790 340 M850 295 L845 360",
-      },
-    ],
-    "plexus-framben": [
-      {
-        id: "pf-fran-rygg",
-        label: "Från halsryggmärg",
-        d: "M500 185 C505 230 508 280 512 330",
-        width: 6,
-      },
-      {
-        id: "pf-flata",
-        label: "Plexus brachialis (fläta)",
-        d: "M512 330 C500 360 490 390 505 420 C520 445 535 455 545 470",
-        width: 7,
-      },
-      {
-        id: "pf-radial",
-        label: "Radialnerv ned i benet",
-        d: "M514 430 C508 480 500 530 492 580 C488 610 485 640 482 655",
-        width: 5,
-      },
-      {
-        id: "pf-median",
-        label: "Medianus / ulnaris",
-        d: "M520 435 C530 490 538 545 542 600 C544 625 545 645 546 655",
-      },
-    ],
-    "plexus-bakben": [
-      {
-        id: "pb-fran-rygg",
-        label: "Från länd-/korsrygg",
-        d: "M740 250 C760 290 780 330 795 360",
-        width: 6,
-      },
-      {
-        id: "pb-flata",
-        label: "Plexus lumbosacralis",
-        d: "M795 360 C800 375 805 385 808 391",
-        width: 7,
-      },
-      {
-        id: "pb-femoral",
-        label: "Femoralnerv framåt/ner",
-        d: "M800 385 C780 420 760 460 750 510 C742 550 738 590 735 630",
-      },
-      {
-        id: "pb-isch",
-        label: "Ischiadicus bakåt/ner",
-        d: "M815 395 C835 440 850 490 858 540 C864 580 868 620 870 650",
-        width: 5,
-      },
-    ],
-    sympatikus: [
-      {
-        id: "sy-kedja",
-        label: "Gränssträngen längs ryggen",
-        d: "M480 200 C540 220 600 245 670 275 C740 305 810 340 880 380",
-        width: 6,
-      },
-      {
-        id: "sy-hjarta",
-        label: "Till hjärta / lungor",
-        d: "M560 235 C555 280 550 320 555 355",
-      },
-      {
-        id: "sy-buk",
-        label: "Till bukorgan",
-        d: "M680 280 C675 320 670 355 675 385",
-      },
-      {
-        id: "sy-binjure",
-        label: "Mot binjureområdet",
-        d: "M720 295 C730 330 740 360 755 385",
-      },
-    ],
-    parasympatikus: [
-      {
-        id: "pa-vagus",
-        label: "Vagus från hjärnstam",
-        d: "M370 150 C410 175 450 210 490 260 C530 315 570 365 610 400",
-        width: 7,
-      },
-      {
-        id: "pa-organ",
-        label: "Till hjärta & mag-tarm",
-        d: "M520 300 C540 340 580 375 640 400 C690 415 750 420 800 415",
-        width: 5,
-      },
-      {
-        id: "pa-sakral",
-        label: "Sakrala banor till bäcken",
-        d: "M820 280 C830 320 840 360 850 400 C855 430 858 455 860 475",
-      },
-    ],
-    lillhjarnan: [
-      {
-        id: "lh-in",
-        label: "Proprioception in",
-        d: "M520 220 C470 200 430 180 405 168",
-      },
-      {
-        id: "lh-ut",
-        label: "Korrigering via hjärnstam",
-        d: "M405 168 C400 180 395 188 392 200 C420 230 480 250 560 270",
-        width: 5,
-      },
-    ],
-    hjarnstam: [
-      {
-        id: "hs-upp",
-        label: "Till stor-/lillhjärna",
-        d: "M395 188 C390 165 385 145 383 135",
-      },
-      {
-        id: "hs-ner",
-        label: "Ner i ryggmärgen",
-        d: "M395 188 C450 195 520 205 600 220 C680 235 760 260 840 295",
-        width: 6,
-      },
-      {
-        id: "hs-kranial",
-        label: "Ut till kranialnerver",
-        d: "M395 188 C360 170 330 150 310 140 M395 188 C370 200 345 215 325 230",
-      },
-    ],
-    "cauda-equina": [
-      {
-        id: "ce-stam",
-        label: "Ryggmärgens slut → rötter",
-        d: "M780 255 C820 275 845 290 860 300",
-        width: 6,
-      },
-      {
-        id: "ce-bak",
-        label: "Mot bakben/bäcken",
-        d: "M860 300 C850 340 835 380 820 420 M860 300 C880 340 895 385 905 430",
-      },
-      {
-        id: "ce-svans",
-        label: "Mot svans",
-        d: "M860 300 C890 310 920 330 945 360",
-      },
-    ],
-    meninger: [
-      {
-        id: "men-hjarna",
-        label: "Hinnor kring hjärnan",
-        d: "M340 110 C360 95 390 100 410 120 C425 140 415 165 395 175 C370 160 345 140 340 110",
-        width: 3,
-      },
-      {
-        id: "men-rygg",
-        label: "Hinnor/CSF längs ryggmärg",
-        d: "M470 165 C540 190 620 215 720 245 C800 270 870 300 930 340",
-        width: 7,
-      },
-    ],
-    "n-trigeminus": [
-      {
-        id: "tri-stam",
-        label: "Från hjärnstam",
-        d: "M395 188 C360 180 335 175 318 175",
-        width: 5,
-      },
-      {
-        id: "tri-ogona",
-        label: "Gren mot öga",
-        d: "M318 175 C305 165 295 160 288 155",
-      },
-      {
-        id: "tri-nos",
-        label: "Gren mot nos/överkäke",
-        d: "M318 175 C300 190 285 205 275 220",
-      },
-      {
-        id: "tri-kak",
-        label: "Gren mot underkäke/tugg",
-        d: "M318 175 C310 200 305 225 302 250",
-      },
-    ],
-    "n-radialis": [
-      {
-        id: "rad-fran",
-        label: "Från plexus",
-        d: "M514 360 C505 410 498 460 492 520",
-        width: 6,
-      },
-      {
-        id: "rad-ner",
-        label: "Ner i frambenet",
-        d: "M492 520 C488 560 484 600 480 640",
-        width: 5,
-      },
-    ],
-    "n-medianus": [
-      {
-        id: "mu-fran",
-        label: "Från plexus",
-        d: "M520 365 C530 420 538 480 545 545",
-        width: 5,
-      },
-      {
-        id: "mu-ner",
-        label: "Distalt i frambenet",
-        d: "M545 545 C548 580 550 615 552 645",
-      },
-    ],
-    "n-femoralis": [
-      {
-        id: "fem-fran",
-        label: "Från ländplexus",
-        d: "M790 350 C775 400 765 450 755 500",
-        width: 6,
-      },
-      {
-        id: "fem-ner",
-        label: "Till quadriceps / knä",
-        d: "M755 500 C745 545 738 590 732 635",
-      },
-    ],
-    "n-ischiadicus": [
-      {
-        id: "isch-fran",
-        label: "Från plexus",
-        d: "M820 355 C835 405 845 455 855 510",
-        width: 6,
-      },
-      {
-        id: "isch-tib",
-        label: "Tibialis-riktning",
-        d: "M855 510 C860 555 865 600 868 640",
-      },
-      {
-        id: "isch-per",
-        label: "Peroneus-riktning",
-        d: "M855 510 C840 555 828 600 820 640",
-      },
-    ],
-    enteriska: [
-      {
-        id: "ent-vagus",
-        label: "Input via vagus",
-        d: "M470 220 C530 280 600 340 690 390",
-        width: 5,
-      },
-      {
-        id: "ent-lokalt",
-        label: "Lokalt nät i tarmen",
-        d: "M640 380 C670 400 710 405 750 395 C780 385 800 400 820 420",
-        width: 6,
-      },
-      {
-        id: "ent-sym",
-        label: "Modulering via sympatikus",
-        d: "M632 323 C650 350 670 375 690 390",
-      },
-    ],
-    receptorer: [
-      {
-        id: "rec-hud",
-        label: "Från hud/ben",
-        d: "M430 455 C450 400 480 340 510 290 C540 250 580 230 620 220",
-        width: 5,
-      },
-      {
-        id: "rec-muskel",
-        label: "Från muskelspolar",
-        d: "M500 500 C510 430 530 360 560 300 C590 250 640 230 700 240",
-      },
-      {
-        id: "rec-upp",
-        label: "Upp till CNS",
-        d: "M560 300 C520 250 450 200 395 175",
-      },
-    ],
-  },
+    spinePath: `${cervicalCord} ${trunkCord}`,
 
-  silhouette() {
-    return `
-      <image
-        href="${this.imageSrc}"
-        x="0" y="0" width="1280" height="720"
-        preserveAspectRatio="xMidYMid meet"
-      />`;
-  },
+    pathways: {
+      hjarnan: [
+        { id: "hjarnan-sinne", label: "Syninformation från ögat", d: "M321 151 Q337 134 361 111" },
+        { id: "hjarnan-lill", label: "Förbindelser med lillhjärnan", d: "M361 111 Q375 100 394 113" },
+        { id: "hjarnan-ned", label: "Via hjärnstammen till ryggmärgen", d: `M361 111 Q370 131 393 137 ${cervicalCord}` },
+      ],
+      ryggmargen: [
+        { id: "rm-hals", label: "Ryggmärgen genom halsens kotkanal", d: cervicalCord, width: 6 },
+        { id: "rm-stam", label: "Ryggmärgen genom bröst-, länd- och korsregionen", d: trunkCord, width: 6 },
+      ],
+      kranialnerver: [
+        { id: "kr-syn", label: "II · Synnerven från ögat", d: "M321 151 Q333 137 337 142 Q351 135 360 128" },
+        { id: "kr-lukt", label: "I · Luktnerven från luktslemhinnan till luktbulben", d: "M305 172 Q312 156 336 145" },
+        { id: "kr-ansikte", label: "V · Trigeminus till ansikte och käke", d: "M393 137 Q382 148 366 164 Q330 176 289 205 M366 164 Q351 179 329 192" },
+        { id: "kr-ore", label: "VIII · Hörsel- och balansnerven från innerörat", d: "M398 118 Q400 126 393 137" },
+        { id: "kr-vagus", label: "X · Vagus genom halsen", d: vagusNeck },
+      ],
+      spinalnerver: [
+        { id: "sp-hals", label: "Exempel på nervgrenar från halssegment", d: "M453 166 Q446 188 465 208 M490 197 Q489 226 510 244 M527 234 Q529 260 516 276" },
+        { id: "sp-brost", label: "Exempel på nervgrenar från bröstsegment", d: "M610 262 Q604 287 585 315 M669 255 Q667 288 643 316 M734 243 Q742 254 733 276" },
+        { id: "sp-land", label: "Exempel på nervgrenar från länd och kors", d: "M788 235 Q779 250 774 276 M815 232 Q813 251 794 277 M866 239 Q866 262 850 282" },
+      ],
+      "plexus-framben": [
+        { id: "pf-rotter", label: "Rötter från nedre halsen och främre bröstregionen", d: forelimbRoots },
+        { id: "pf-radial", label: "Radialis mot triceps och sträckmusklerna", d: radialNerve },
+        { id: "pf-median", label: "Medianus och ulnaris mot frambenets böjsida", d: `${medianNerve} ${ulnarNerve}` },
+      ],
+      "plexus-bakben": [
+        { id: "pb-rotter", label: "Rötter från länd- och korsregionen", d: hindlimbRoots },
+        { id: "pb-femoral", label: "Femoralis mot lårets framsida", d: femoralNerve },
+        { id: "pb-isch", label: "Ischiadicus förbi höften mot bakbenet", d: sciaticNerve },
+      ],
+      sympatikus: [
+        { id: "sy-kedja", label: "Sympatiska gränssträngen längs bröst- och ländrygg", d: sympatheticTrunk, width: 5 },
+        { id: "sy-hals", label: "I halsen löper sympatikus tillsammans med vagus", d: vagusNeck },
+        { id: "sy-hjarta", label: "Grenar till hjärtat och lungorna", d: "M573 285 Q566 315 572 347 M573 285 Q594 295 608 322" },
+        { id: "sy-buk", label: "Via bukens ganglier till tarmen", d: sympatheticGut },
+        { id: "sy-binjure", label: "Sympatiska fibrer mot binjuremärgen", d: "M743 266 Q753 272 758 284" },
+      ],
+      parasympatikus: [
+        { id: "pa-vagus", label: "Vagus från hjärnstammen genom halsen", d: vagusNeck, width: 6 },
+        { id: "pa-organ", label: "Vagusgrenar till hjärtat och delar av mag-tarmkanalen", d: `${vagusHeart} ${vagusGut}` },
+        { id: "pa-sakral", label: "Bäckennerver från korsregionen till bäckenorganen", d: "M858 236 C854 257 858 275 871 289 Q880 300 872 322 M871 289 Q886 294 894 308" },
+      ],
+      lillhjarnan: [
+        { id: "lh-in", label: "Proprioception från ryggmärgen via hjärnstammen", d: `M394 113 Q403 121 393 137 ${cervicalCord}` },
+        { id: "lh-ut", label: "Förbindelser med motoriska centra", d: "M394 113 Q373 113 361 111 M394 113 Q386 125 393 137" },
+      ],
+      hjarnstam: [
+        { id: "hs-upp", label: "Förbindelser med storhjärnan och lillhjärnan", d: "M393 137 Q370 131 361 111 M393 137 Q402 123 394 113" },
+        { id: "hs-ner", label: "Övergång till ryggmärgen", d: cervicalCord, width: 6 },
+        { id: "hs-kranial", label: "Exempel på kranialnerver till huvud och hals", d: `M393 137 Q384 150 366 164 Q335 184 310 201 ${vagusNeck}` },
+      ],
+      "cauda-equina": [
+        { id: "ce-stam", label: "Långa nervrötter i kotkanalen vid ryggmärgens slut", d: "M862 239 C878 242 884 246 896 251 Q909 256 921 265 M862 242 Q884 248 902 259" },
+        { id: "ce-bak", label: "Rötter som lämnar kotkanalen mot bäckenet", d: "M886 247 Q889 266 879 280 M904 255 Q907 266 900 287" },
+        { id: "ce-svans", label: "Fortsättning i svansens nerver", d: "M921 265 C940 281 951 317 951 352" },
+      ],
+      meninger: [
+        { id: "men-hjarna", label: "Hinnor kring hjärnan och vätskerum under spindelvävshinnan", d: "M339 121 C343 98 362 92 383 98 C403 101 410 120 400 139 C386 159 343 150 339 121 Z" },
+        { id: "men-rygg", label: "Hinnor och vätskerum runt ryggmärgen", d: `${cervicalCord} ${trunkCord}`, width: 9 },
+      ],
+      "n-trigeminus": [
+        { id: "tri-stam", label: "Förbindelse med hjärnstammen", d: "M393 137 Q379 147 366 164", width: 5 },
+        { id: "tri-ogon", label: "V₁ · Oftalmikus till ögonområdet", d: "M366 164 Q350 148 321 151" },
+        { id: "tri-nos", label: "V₂ · Maxillaris till överkäke och nos", d: "M366 164 C333 163 312 190 286 202" },
+        { id: "tri-kak", label: "V₃ · Mandibularis till underkäke och tuggmuskler", d: "M366 164 Q357 181 329 193" },
+      ],
+      "n-radialis": [
+        { id: "rad-fran", label: "Från plexus runt överarmen med grenar till triceps", d: `${radialNerve} M549 348 Q568 355 558 370`, width: 5 },
+        { id: "rad-ner", label: "Till underarmens karpus- och tåsträckare", d: "M529 391 C519 412 522 441 531 455" },
+      ],
+      "n-medianus": [
+        { id: "mu-median", label: "Medianus på frambenets mediala sida", d: medianNerve, width: 3 },
+        { id: "mu-ulnar", label: "Ulnaris mer kaudalt längs underarmen", d: ulnarNerve, width: 3 },
+        { id: "mu-ner", label: "Palmara grenar vidare mot kotan och hoven", d: `M565 448 Q557 455 548 469 ${palmarNerves}` },
+      ],
+      "n-femoralis": [
+        { id: "fem-fran", label: "Från ländplexus till quadriceps på lårets framsida", d: `${femoralNerve} Q821 348 813 363`, width: 5 },
+        { id: "fem-saph", label: "N. saphenus · känselgren längs bakbenets insida", d: "M815 320 C830 346 819 374 834 413 C839 440 848 464 852 488 C856 515 850 552 848 574" },
+      ],
+      "n-ischiadicus": [
+        { id: "isch-fran", label: "Från lumbosakralplexus bakom höftleden", d: sciaticNerve, width: 5 },
+        { id: "isch-tib", label: "Tibialis och dess plantara grenar bakom hasen", d: "M869 391 C873 417 865 433 864 451 C864 469 865 478 863 492 C863 522 854 554 853 577 C851 588 844 600 835 610", width: 3 },
+        { id: "isch-fib", label: "Fibularis (peroneus) mot underbenets framsida, med dorsala grenar nedanför hasen", d: "M869 391 C855 405 845 421 846 440 C847 454 849 469 853 489 C854 512 852 545 846 571", width: 3 },
+      ],
+      enteriska: [
+        { id: "ent-lokalt", label: "Exempel på lokala nervnät i tarmväggen", d: "M654 341 C669 324 681 363 694 350 C707 337 720 342 732 357 M654 360 C671 373 683 333 694 350 C706 365 720 368 732 357" },
+        { id: "ent-vagus", label: "Parasympatisk påverkan via vagus", d: vagusGut },
+        { id: "ent-sym", label: "Sympatisk påverkan via bukganglier", d: sympatheticGut },
+      ],
+      receptorer: [
+        { id: "rec-hud", label: "Exempel på känsel från huden på frambenet", d: "M536 474 C534 451 535 418 540 391 Q545 370 543 350" },
+        { id: "rec-muskel", label: "Känsel från muskelspolar i underarmen", d: "M552 412 Q555 381 543 350" },
+        { id: "rec-upp", label: "Via perifer nerv och dorsalrot in till ryggmärgen", d: "M543 350 Q532 325 525 310 Q533 272 552 252", width: 5 },
+      ],
+    },
 
-  /** SVG-markup för ett områdes nervbanor */
-  pathwaysMarkup(regionId, color) {
-    const paths = this.pathways[regionId] || [];
-    if (!paths.length) return "";
+    silhouette() {
+      return `
+        <image
+          href="${this.imageSrc}"
+          x="0" y="0" width="1280" height="720"
+          preserveAspectRatio="xMidYMid meet"
+        />`;
+    },
 
-    const lines = paths
-      .map((p, i) => {
-        const w = p.width || 4;
-        const delay = (i * 0.18).toFixed(2);
-        return `
-          <g class="pathway-line" data-path="${p.id}">
-            <path d="${p.d}" fill="none" stroke="#f7ead1"
-                  stroke-width="${w + 6}" stroke-linecap="round" stroke-linejoin="round"
-                  opacity="0.78"/>
-            <path class="pathway-core" d="${p.d}" fill="none" stroke="${color}"
-                  stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"
-                  stroke-dasharray="14 16" style="animation-delay:${delay}s"/>
-            <title>${p.label}</title>
-          </g>`;
-      })
-      .join("");
+    /** SVG-markup för ett områdes nervbanor */
+    pathwaysMarkup(regionId, color) {
+      const paths = this.pathways[regionId] || [];
+      if (!paths.length) return "";
 
-    return `<g class="pathways-active">${lines}</g>`;
-  },
+      const lines = paths
+        .map((p, i) => {
+          const w = p.width || 4;
+          const delay = (i * 0.18).toFixed(2);
+          return `
+            <g class="pathway-line" data-path="${p.id}">
+              <path d="${p.d}" fill="none" stroke="#f7ead1"
+                    stroke-width="${w + 6}" stroke-linecap="round" stroke-linejoin="round"
+                    opacity="0.78"/>
+              <path class="pathway-core" d="${p.d}" fill="none" stroke="${color}"
+                    stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"
+                    stroke-dasharray="14 16" style="animation-delay:${delay}s"/>
+              <title>${p.label}</title>
+            </g>`;
+        })
+        .join("");
 
-  mapWithSpot(spotId, color) {
-    const pos = this.hotspots[spotId];
-    return `
-      <svg viewBox="${this.viewBox}" aria-hidden="true">
-        ${this.silhouette()}
-        ${this.pathwaysMarkup(spotId, color)}
-        ${
-          pos
-            ? `
-          <circle cx="${pos.x}" cy="${pos.y}" r="16" fill="${color}" stroke="#ebcf9a" stroke-width="5"/>`
-            : ""
-        }
-      </svg>`;
-  },
-};
+      return `<g class="pathways-active" data-region="${regionId}">${lines}</g>`;
+    },
+
+    mapWithSpot(spotId, color) {
+      const pos = this.hotspots[spotId];
+      return `
+        <svg viewBox="${this.viewBox}" aria-hidden="true">
+          ${this.silhouette()}
+          ${this.pathwaysMarkup(spotId, color)}
+          ${
+            pos
+              ? `
+            <circle cx="${pos.x}" cy="${pos.y}" r="16" fill="${color}" stroke="#ebcf9a" stroke-width="5"/>`
+              : ""
+          }
+        </svg>`;
+    },
+  };
+})();

@@ -335,8 +335,13 @@ button:disabled { cursor: default; opacity: 0.53; }
   pointer-events: none;
 }
 
-.pathway-core { animation: nerve-flow 1.8s linear infinite; }
-@keyframes nerve-flow { to { stroke-dashoffset: -30; } }
+.pathway-core { animation: pathway-pulse 1.8s ease-in-out infinite; }
+@keyframes pathway-pulse { 50% { opacity: 0.45; } }
+
+.pathways-active[data-region="meninger"] .pathway-core {
+  animation: none;
+  stroke-dasharray: none;
+}
 
 .region-field {
   display: flex;

@@ -139,7 +139,7 @@
         <p>${region.function}</p>
       </div>
       <div class="detail-block detail-pathways">
-        <h4>Nervbanor</h4>
+        <h4>${region.id === "meninger" ? "Hinnor och vätskerum" : "Nervbanor"}</h4>
         <p>${region.pathways}</p>
         ${pathLines ? `<ul>${pathLines}</ul>` : ""}
       </div>
