@@ -445,6 +445,40 @@ main {
   padding: 0 0.25rem;
 }
 
+.map-mode {
+  display: inline-flex;
+  gap: 0.3rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--line);
+}
+
+.mode-btn {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.mode-btn.is-active {
+  background: var(--moss-deep);
+  color: var(--foam);
+}
+
+.hotspot.is-hidden {
+  display: none;
+}
+
+.hotspot.is-extra text {
+  font-size: 15px;
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;

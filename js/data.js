@@ -43,6 +43,7 @@ window.NERVDATA = {
       name: "Hjärnan",
       latin: "Encephalon",
       system: "cns",
+      tier: "core",
       location: "Skyddad i kraniet, bakom ögonen och ovanför svalget.",
       function:
         "Tolkar sinnesintryck, styr medvetna rörelser, balans, inlärning och många automatiska funktioner via hjärnstammen.",
@@ -74,6 +75,7 @@ window.NERVDATA = {
       name: "Ryggmärgen",
       latin: "Medulla spinalis",
       system: "cns",
+      tier: "core",
       location:
         "Löper i kotkanalen från nacken längs ryggen till korsbenet (sakrum).",
       function:
@@ -106,23 +108,21 @@ window.NERVDATA = {
       name: "Kranialnerver",
       latin: "Nervi craniales",
       system: "pns",
+      tier: "core",
       location:
         "Tolv par nerver som utgår från hjärnan/hjärnstammen och går till huvudet och halsen (vissa längre).",
       function:
         "Styr syn, lukt, känsel i ansikte, tuggning, sväljning, ögonrörelser, balans och delar av parasympatikus.",
       parts: [
-        {
-          name: "I–II (lukt & syn)",
-          detail: "Luktnerv och synnerv — specialsinne direkt till hjärnan.",
-        },
-        {
-          name: "V & VII (trilling & ansikte)",
-          detail: "Känsel i huvudet, tuggmuskler respektive ansiktsmimik.",
-        },
-        {
-          name: "X (vagus)",
-          detail: "Viktig parasympatisk nerv till organ i bröst och buk.",
-        },
+        { name: "I Olfactorius", detail: "Lukt." },
+        { name: "II Opticus", detail: "Syn." },
+        { name: "III–IV–VI", detail: "Ögonmuskler (oculomotorius, trochlearis, abducens)." },
+        { name: "V Trigeminus", detail: "Känsel i huvudet + tuggmuskler." },
+        { name: "VII Facialis", detail: "Ansiktsmimik." },
+        { name: "VIII Vestibulocochlearis", detail: "Hörsel och balans." },
+        { name: "IX–XI", detail: "Sväljning, svalg, delar av hals/skuldergördel." },
+        { name: "X Vagus", detail: "Parasympatikus till bröst och bukorgan." },
+        { name: "XII Hypoglossus", detail: "Tungans motorik." },
       ],
       learn: [
         "Hästen har samma 12 kranialnervspar som andra däggdjur.",
@@ -138,6 +138,7 @@ window.NERVDATA = {
       name: "Spinalnerver",
       latin: "Nervi spinales",
       system: "pns",
+      tier: "core",
       location:
         "Utgår parvis mellan kotorna längs hela ryggraden — från hals till svans.",
       function:
@@ -170,6 +171,7 @@ window.NERVDATA = {
       name: "Plexus brachialis",
       latin: "Plexus brachialis",
       system: "pns",
+      tier: "core",
       location:
         "Nätverk av spinalnerver i bog/axelledsområdet som går vidare till frambenet.",
       function:
@@ -202,6 +204,7 @@ window.NERVDATA = {
       name: "Plexus lumbosacralis",
       latin: "Plexus lumbosacralis",
       system: "pns",
+      tier: "core",
       location:
         "Nervfläta i länd- och korsområdet som går till bakben, bäcken och svans.",
       function:
@@ -234,6 +237,7 @@ window.NERVDATA = {
       name: "Sympatiska systemet",
       latin: "Pars sympathica",
       system: "ans",
+      tier: "core",
       location:
         "Kedja av ganglier längs kotpelaren (gränssträngen) plus nerver till organ och blodkärl.",
       function:
@@ -266,6 +270,7 @@ window.NERVDATA = {
       name: "Parasympatiska systemet",
       latin: "Pars parasympathica",
       system: "ans",
+      tier: "core",
       location:
         "Främst via vagusnerven (X) och sakrala nerver till bäckenorganen.",
       function:
@@ -293,21 +298,285 @@ window.NERVDATA = {
       pathways:
         "Vagusnerven går från hjärnstammen ner genom halsen till hjärta och mag-tarm. Sakrala nerver kompletterar till bäckenorganen.",
     },
+    {
+      id: "lillhjarnan",
+      name: "Lillhjärnan",
+      latin: "Cerebellum",
+      system: "cns",
+      tier: "extra",
+      location: "Bakre delen av skallen, bakom storhjärnan och ovanför hjärnstammen.",
+      function:
+        "Finjusterar rörelser, balans och timing — utan den blir rörelser klumpiga och okoordinerade.",
+      parts: [
+        { name: "Vermis", detail: "Mediala delen; viktig för bål och hållning." },
+        { name: "Hemisfärer", detail: "Mer kopplade till benens finjustering." },
+        { name: "Pedunklar", detail: "Förbindelsebanor till hjärnstam och övriga CNS." },
+      ],
+      learn: [
+        "Hästen har välutvecklad lillhjärna — logiskt för en snabb, balanskrävande art.",
+        "Cerebellär påverkan ger ofta ataxi utan tydlig pares.",
+        "Proprioceptiv information är viktig input till cerebellum.",
+      ],
+      tip: "Lillhjärna = ‘rörelsekvalitet’, inte själva viljan att röra sig.",
+      pathways:
+        "Tar emot proprioception och skickar korrigerande signaler via hjärnstam till motoriska banor.",
+    },
+    {
+      id: "hjarnstam",
+      name: "Hjärnstammen",
+      latin: "Truncus encephali",
+      system: "cns",
+      tier: "extra",
+      location: "Mellan storhjärna/lillhjärna och ryggmärgen — ‘bryggan’ ner i nacken.",
+      function:
+        "Styr många livsviktiga autonoma funktioner och är utgångspunkt för de flesta kranialnerver.",
+      parts: [
+        { name: "Mesencephalon", detail: "Mitthjärna — bl.a. ögonrörelser och vakenhetsvägar." },
+        { name: "Pons", detail: "Bryggan — kopplingar och flera kranialnervskärnor." },
+        { name: "Medulla oblongata", detail: "Förlängda märgen — andning, hjärta, övergång till ryggmärg." },
+      ],
+      learn: [
+        "Skada här kan snabbt bli allvarlig eftersom vitala centra sitter tätt.",
+        "Här kopplas många upp- och nedåtgående banor om.",
+        "Kranialnerv III–XII har kärnor i eller nära hjärnstammen (I–II mer speciella).",
+      ],
+      tip: "Hjärnstam = livsviktig knutpunkt + start för många kranialnerver.",
+      pathways:
+        "Banor fortsätter ner i ryggmärgen; kranialnerver strålar ut till huvud/hals och vagus längre ned.",
+    },
+    {
+      id: "cauda-equina",
+      name: "Cauda equina",
+      latin: "Cauda equina",
+      system: "cns",
+      tier: "extra",
+      location: "I slutet av ryggmärgen / kors-svansområdet — ‘hästsvansen’ av nervrötter.",
+      function:
+        "Bundlar av spinalnervrötter som fortsätter efter att ryggmärgen smalnat av; försörjer bakdel och bäcken.",
+      parts: [
+        { name: "Conus medullaris", detail: "Ryggmärgens avsmalnande slut." },
+        { name: "Nervrötter", detail: "Långa rötter som bildar ‘svansen’." },
+        { name: "Sakrala segment", detail: "Viktiga för bäckenfunktion och delar av bakben.", },
+      ],
+      learn: [
+        "Namnet betyder bokstavligen hästsvans — ser ut som en tofs av rötter.",
+        "Påverkan här kan ge bakdelsneurologi utan skada högre upp i ryggen.",
+        "Bra att skilja från mer kranial ryggmärgspåverkan vid undersökning.",
+      ],
+      tip: "Cauda equina = nervrötter längst bak, inte ‘hela’ ryggmärgen.",
+      pathways:
+        "Rötterna går ut mot bäcken, svans och bakbenets nervflätor.",
+    },
+    {
+      id: "meninger",
+      name: "Hinnor & CSF",
+      latin: "Meninges & liquor cerebrospinalis",
+      system: "cns",
+      tier: "extra",
+      location: "Runt hjärna och ryggmärg inne i kranium och kotkanal.",
+      function:
+        "Skyddar CNS mekaniskt, skapar rum för cerebrospinalvätska och bidrar till stabil miljö för nervvävnaden.",
+      parts: [
+        { name: "Dura mater", detail: "Yttre, stark hinna." },
+        { name: "Arachnoidea & pia", detail: "Mellersta och inre hinnorna." },
+        { name: "CSF", detail: "Stötdämpning och transport kring CNS." },
+      ],
+      learn: [
+        "Inflammation i hinnorna (meningit) är allvarligt.",
+        "CSF kan analyseras vid neurologisk utredning.",
+        "Hinnorna följer både hjärna och ryggmärg.",
+      ],
+      tip: "Tänk tre lager + vätska som skyddar ‘eltavlan’.",
+      pathways:
+        "CSF cirkulerar i ventriklar och subaraknoidalrum längs CNS — inte en nervbana, men ett skyddssystem.",
+    },
+    {
+      id: "n-trigeminus",
+      name: "N. trigeminus (V)",
+      latin: "Nervus trigeminus",
+      system: "pns",
+      tier: "extra",
+      location: "Från hjärnstammen ut i huvudet — tre huvudgrenar till ansikte/käke.",
+      function:
+        "Huvudsaklig känselnerv i huvudet samt motorik till tuggmuskulatur.",
+      parts: [
+        { name: "Oftalmikus", detail: "Känsel runt öga/panna." },
+        { name: "Maxillaris", detail: "Känsel i överkäke/nosrygg." },
+        { name: "Mandibularis", detail: "Underkäke + tuggmuskler." },
+      ],
+      learn: [
+        "Mycket relevant vid huvudets känseltester.",
+        "Påverkan kan synas som ändrad känsel eller tuggproblem.",
+        "En av de största kranialnerverna.",
+      ],
+      tip: "Trigeminus = känsel i huvudet + tugga.",
+      pathways:
+        "Strålar från hjärnstam till öga, nos/överkäke och underkäke/tuggmuskler.",
+    },
+    {
+      id: "n-radialis",
+      name: "N. radialis",
+      latin: "Nervus radialis",
+      system: "pns",
+      tier: "extra",
+      location: "Från plexus brachialis ner längs frambenet.",
+      function:
+        "Sträcker armbåge och karpus; avgörande för att frambenet ska kunna bära vikt.",
+      parts: [
+        { name: "Motorik", detail: "Sträckare i frambenet." },
+        { name: "Känsel", detail: "Delar av frambenets hud." },
+        { name: "Klinik", detail: "Skada → dropped elbow / svårt att sträcka och stödja." },
+      ],
+      learn: [
+        "En av de viktigaste namngivna nerverna i frambenet kliniskt.",
+        "Trauma i bog/överarm kan påverka den.",
+        "Hör ihop med plexus brachialis men lärs ofta separat.",
+      ],
+      tip: "Radial = sträcka och stå på frambenet.",
+      pathways:
+        "Från halsrygg → plexus → radialnervens bana ner i frambenet.",
+    },
+    {
+      id: "n-medianus",
+      name: "N. medianus & ulnaris",
+      latin: "Nn. medianus et ulnaris",
+      system: "pns",
+      tier: "extra",
+      location: "Från plexus brachialis längs frambenets mediala/kaudala sida.",
+      function:
+        "Böjer karpus och digiter samt ger viktig känsel distalt i frambenet.",
+      parts: [
+        { name: "Medianus", detail: "Böjare och känsel mer medialt/distalt." },
+        { name: "Ulnaris", detail: "Böjare och känsel mer kaudalt/lateralt." },
+        { name: "Samverkan", detail: "Tillsammans viktiga för finmotorik och skyddskänsel." },
+      ],
+      learn: [
+        "Komplement till radialnerven: böja vs sträcka.",
+        "Distal känsel är viktig för hov/ben-medvetenhet.",
+        "Skador ger andra mönster än ren radialnervspåverkan.",
+      ],
+      tip: "Medianus/ulnaris = böja + känsel distalt.",
+      pathways:
+        "Från plexus ner längs frambenet, mer medialt/kaudalt än radialnerven.",
+    },
+    {
+      id: "n-femoralis",
+      name: "N. femoralis",
+      latin: "Nervus femoralis",
+      system: "pns",
+      tier: "extra",
+      location: "Från plexus lumbosacralis framåt/medialt i bakbenet.",
+      function:
+        "Innerverar quadriceps — sträcker knäet och är central för ståreflex bak.",
+      parts: [
+        { name: "Motorik", detail: "M. quadriceps femoris." },
+        { name: "Känsel", detail: "Delar av mediala bakbenet." },
+        { name: "Klinik", detail: "Svaghet i knästräckning påverkar stöd bak." },
+      ],
+      learn: [
+        "Mycket viktig när man pratar bakbenets stödjefunktion.",
+        "Hör till ländplexus-nivå mer än ren sakral nivå.",
+        "Proprioception kring knä/stå är kliniskt relevant.",
+      ],
+      tip: "Femoralis = knästräckare / stå bak.",
+      pathways:
+        "Från ländrygg/plexus framåt-nedåt till quadriceps och mediala bakbenet.",
+    },
+    {
+      id: "n-ischiadicus",
+      name: "N. ischiadicus",
+      latin: "Nervus ischiadicus",
+      system: "pns",
+      tier: "extra",
+      location: "Stor nerv från plexus lumbosacralis till bakbenets bak- och utsida.",
+      function:
+        "Huvudväg till stora delar av bakbenets motorik och känsel; fortsätter som tibialis/peroneus.",
+      parts: [
+        { name: "Ischiadicus", detail: "Stamnerven ut från bäckenområdet." },
+        { name: "N. tibialis", detail: "Fortsättning mer kaudalt/plantart." },
+        { name: "N. peroneus", detail: "Fortsättning mer kranialt/dorsalt mot has/digiter." },
+      ],
+      learn: [
+        "En av de största perifera nerverna.",
+        "Påverkan kan ge tydliga bakbensbortfall beroende på nivå.",
+        "Bra att kunna koppla till plexus lumbosacralis.",
+      ],
+      tip: "Ischiadicus = ‘stora bakbensstammen’.",
+      pathways:
+        "Från länd-/korsplexus bakåt-nedåt i bakbenet och delar sig distalt.",
+    },
+    {
+      id: "enteriska",
+      name: "Enteriska systemet",
+      latin: "Systema nervosum entericum",
+      system: "ans",
+      tier: "extra",
+      location: "I mag-tarmkanalens vägg — ett eget lokalt nervnätverk.",
+      function:
+        "Styr mycket av tarmrörelser och lokala mag-tarmfunktioner; samverkar med vagus och sympatikus.",
+      parts: [
+        { name: "Plexus myentericus", detail: "Mellan muskellager — rörelsemönster." },
+        { name: "Plexus submucosus", detail: "Nära slemhinna — sekretion/lokalt flöde." },
+        { name: "ANS-länk", detail: "Moduleras av parasympatikus och sympatikus." },
+      ],
+      learn: [
+        "Kallas ibland ‘bukhjärnan’ — kan jobba mycket lokalt.",
+        "Hos häst är tarmnervsystemet kliniskt viktigt (motilitet, kolikrisk).",
+        "Stress (sympatikus) kan hämma normal digesti.",
+      ],
+      tip: "Enteriska = tarmens egna nerver + länk till vagus/sympatikus.",
+      pathways:
+        "Lokala nät i tarmväggen, med input via vagus och sympatiska banor.",
+    },
+    {
+      id: "receptorer",
+      name: "Receptorer & känsel",
+      latin: "Receptores / sensus",
+      system: "pns",
+      tier: "extra",
+      location: "I hud, muskler, senor, leder, inre organ — startpunkten för sensoriska banor.",
+      function:
+        "Omvandlar stimuli (tryck, sträckning, smärta, temperatur, position) till nervsignaler in till CNS.",
+      parts: [
+        { name: "Muskelspolar", detail: "Känner muskellängd — proprioception/reflexer." },
+        { name: "Golgis senorgan", detail: "Känner senspänning." },
+        { name: "Nociceptorer", detail: "Registrerar potentiellt skadliga stimuli." },
+        { name: "Hudreceptorer", detail: "Beröring, tryck, temperatur.", },
+      ],
+      learn: [
+        "Utan bra sensorik blir motoriken osäker — särskilt proprioception.",
+        "Smärtsignaler (nociception) påverkar både hållning och beteende.",
+        "Sensorik går afferent via dorsalrötter/kranialnerver in till CNS.",
+      ],
+      tip: "Receptorer = antennerna. Nerverna = kablarna. CNS = tolken.",
+      pathways:
+        "Från receptor i vävnad via sensorisk nerv in till ryggmärg/hjärnstam och vidare uppåt.",
+    },
   ],
 
   overviewNote:
-    "Det här är de stora delarna du behöver för att förstå helheten. Det finns många fler enskilda nerver — men dessa områden och deras nervbanor är grunden.",
-
+    "Grundkartan visar huvudindelningen. Slå på Full karta för fler strukturer som ofta ingår i anatomikursen: hjärndelar, hinnor, namngivna nerver, cauda equina, enteriska systemet och receptorer.",
 
   tour: [
     "hjarnan",
+    "lillhjarnan",
+    "hjarnstam",
     "ryggmargen",
+    "cauda-equina",
+    "meninger",
     "kranialnerver",
+    "n-trigeminus",
     "spinalnerver",
     "plexus-framben",
+    "n-radialis",
+    "n-medianus",
     "plexus-bakben",
+    "n-femoralis",
+    "n-ischiadicus",
     "sympatikus",
     "parasympatikus",
+    "enteriska",
+    "receptorer",
   ],
 
   quiz: [

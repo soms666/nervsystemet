@@ -10,6 +10,7 @@
   const state = {
     panel: "hero",
     activeSystem: "all",
+    mapMode: "full",
     activeRegion: null,
     tourIndex: 0,
     quizIndex: 0,
@@ -93,17 +94,42 @@
       .join("");
   }
 
+  function regionVisible(region) {
+    const tierOk = state.mapMode === "full" || region.tier !== "extra";
+    const sysOk = state.activeSystem === "all" || region.system === state.activeSystem;
+    return tierOk && sysOk;
+  }
+
+  function applyVisibility() {
+    document.querySelectorAll(".hotspot").forEach((hs) => {
+      const region = regionById[hs.dataset.region];
+      hs.classList.toggle("is-hidden", !(region && regionVisible(region)));
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      const region = regionById[chip.dataset.region];
+      chip.hidden = !(region && regionVisible(region));
+    });
+
+    document.querySelectorAll("[data-map-mode]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.mapMode === state.mapMode);
+    });
+  }
+
   function renderHotspots() {
     els.hotspots.innerHTML = data.regions
       .map((region) => {
         const pos = hotspotPos[region.id];
         if (!pos) return "";
         const color = systemColor(region.system);
+        const extra = region.tier === "extra" ? "is-extra" : "";
+        const rRing = region.tier === "extra" ? 16 : 22;
+        const rCore = region.tier === "extra" ? 9 : 12;
         return `
-          <g class="hotspot" data-region="${region.id}" data-system="${region.system}" tabindex="0" role="button" aria-label="${region.name}">
-            <circle class="ring" cx="${pos.x}" cy="${pos.y}" r="22" stroke="${color}" />
-            <circle class="core" cx="${pos.x}" cy="${pos.y}" r="12" fill="${color}" />
-            <text x="${pos.x}" y="${pos.y - 30}" text-anchor="middle">${pos.label}</text>
+          <g class="hotspot ${extra}" data-region="${region.id}" data-system="${region.system}" data-tier="${region.tier || "core"}" tabindex="0" role="button" aria-label="${region.name}">
+            <circle class="ring" cx="${pos.x}" cy="${pos.y}" r="${rRing}" stroke="${color}" />
+            <circle class="core" cx="${pos.x}" cy="${pos.y}" r="${rCore}" fill="${color}" />
+            <text x="${pos.x}" y="${pos.y - (region.tier === "extra" ? 24 : 30)}" text-anchor="middle">${pos.label}</text>
           </g>`;
       })
       .join("");
@@ -117,19 +143,22 @@
         }
       });
     });
+    applyVisibility();
   }
 
   function renderChips() {
     els.regionChips.innerHTML = data.regions
       .map((r) => {
         const color = systemColor(r.system);
-        return `<button type="button" class="chip" data-region="${r.id}" data-system="${r.system}" style="--sys:${color}">${r.name}</button>`;
+        const mark = r.tier === "extra" ? " ·" : "";
+        return `<button type="button" class="chip" data-region="${r.id}" data-system="${r.system}" data-tier="${r.tier || "core"}" style="--sys:${color}">${r.name}${mark}</button>`;
       })
       .join("");
 
     els.regionChips.querySelectorAll(".chip").forEach((chip) => {
       chip.addEventListener("click", () => selectRegion(chip.dataset.region));
     });
+    applyVisibility();
   }
 
   function filterBySystem(systemId) {
@@ -137,20 +166,29 @@
     document.querySelectorAll(".system-btn").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.system === systemId);
     });
-
-    document.querySelectorAll(".hotspot").forEach((hs) => {
-      const match = systemId === "all" || hs.dataset.system === systemId;
-      hs.classList.toggle("is-dim", !match);
-    });
-
-    document.querySelectorAll(".chip").forEach((chip) => {
-      const match = systemId === "all" || chip.dataset.system === systemId;
-      chip.hidden = !match;
-    });
+    applyVisibility();
 
     if (systemId !== "all") {
-      const first = data.regions.find((r) => r.system === systemId);
+      const first = data.regions.find((r) => r.system === systemId && regionVisible(r));
       if (first) selectRegion(first.id);
+    }
+  }
+
+  function setMapMode(mode) {
+    state.mapMode = mode;
+    applyVisibility();
+    if (state.activeRegion) {
+      const current = regionById[state.activeRegion];
+      if (current && !regionVisible(current)) {
+        const first = data.regions.find((r) => regionVisible(r));
+        if (first) selectRegion(first.id);
+        else {
+          state.activeRegion = null;
+          document.getElementById("nervePathways").innerHTML = "";
+          els.detailCard.innerHTML =
+            '<p class="detail-placeholder">Byt till Full karta eller välj ett synligt område.</p>';
+        }
+      }
     }
   }
 
@@ -371,6 +409,10 @@
   els.systemList.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-system]");
     if (btn) filterBySystem(btn.dataset.system);
+  });
+
+  document.querySelectorAll("[data-map-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => setMapMode(btn.dataset.mapMode));
   });
 
   els.tourPrev.addEventListener("click", () => {
