@@ -158,7 +158,12 @@ window.mountAnatomy = ({ focusInView, shuffle, openRegion }) => {
           <path fill="none" stroke="#426881" stroke-width="3" stroke-linejoin="round" pointer-events="none" d="M301 84 L289 89 L301 94" />
           <path fill="none" stroke="#a45736" stroke-width="3" stroke-linejoin="round" pointer-events="none" d="M318 225 L330 219 L317 215" />
         </svg>
-        <figcaption>Guldkonturen visar vald del. Blå pil visar känsel in, kopparfärgad pil visar motorik ut.</figcaption>
+        <figcaption>
+          Den <strong>blå</strong> dorsalroten leder känselsignaler in till ryggmärgen.
+          Den <strong>röda</strong> ventralroten leder motoriska signaler ut från ryggmärgen.
+          <strong>Grönt</strong> visar spinalnerven och dess grenar, där signaler går åt båda håll.
+          <strong>Guldkonturen</strong> markerar den valda delen.
+        </figcaption>
       </figure>
       <div>
         <div class="cord-options" role="group" aria-label="Delar i ryggmärgens tvärsnitt">
