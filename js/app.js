@@ -23,7 +23,7 @@
     const active = panels.find((panel) => panel.id === name) || $("hero");
     panels.forEach((panel) => { panel.hidden = panel !== active; });
     nav.forEach((button) => {
-      if (button.dataset.nav === active.id) button.setAttribute("aria-current", "page");
+      if (button.dataset.nav === (active.dataset.navGroup || active.id)) button.setAttribute("aria-current", "page");
       else button.removeAttribute("aria-current");
     });
     if (focus) {
@@ -41,6 +41,16 @@
   function focusInView(target) {
     target.focus({ preventScroll: true });
     target.scrollIntoView({ block: "nearest" });
+  }
+
+  function openRegion(id) {
+    const region = regionById[id];
+    if (!region) return;
+    state.activeSystem = "all";
+    if (region.tier === "extra") state.mapMode = "full";
+    state.activeRegion = id;
+    renderMap();
+    navigate("explore");
   }
 
   function renderMap() {
@@ -437,5 +447,6 @@
   renderTour();
   renderQuizHome();
   renderGlossary();
+  window.mountPractice({ focusInView, shuffle, openRegion });
   showPanel(location.hash.slice(1), false);
 })();

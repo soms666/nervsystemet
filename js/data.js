@@ -779,7 +779,7 @@ window.NERVDATA = {
       def: "Övre: från cortex/hjärnstam. Nedre: från ryggmärg/kranialnervskärna till muskel.",
     },
     {
-      term: "Menings / hinnor",
+      term: "Meninges (hjärn- och ryggmärgshinnor)",
       def: "Hjärn- och ryggmärgshinnor (dura, arachnoidea, pia) som skyddar CNS.",
     },
   ],
