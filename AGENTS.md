@@ -8,7 +8,7 @@ Handoff för agent som tar över arbetet med webappen **Hov & Hjärna**: interak
 
 | Sak | Värde |
 |---|---|
-| Lokal källkod (denna workspace) | `hastens-nervsystem/` under `IaC-oas-cacheloader` |
+| Lokal källkod | `/Users/sssrqs/GIT/private/nervsystemet` |
 | Publik GitHub-repo | https://github.com/soms666/nervsystemet |
 | Live-URL (GitHub Pages) | https://soms666.github.io/nervsystemet/ |
 | Stack | Statisk HTML/CSS/JS — ingen build-step |
@@ -19,13 +19,11 @@ Handoff för agent som tar över arbetet med webappen **Hov & Hjärna**: interak
 **Deploy:** kopiera innehållet i `hastens-nervsystem/` till `soms666/nervsystemet` (`main`, root) och pusha. Pages är redan påslaget (`branch: main`, `path: /`).
 
 ```bash
-REPO=$(mktemp -d)/nervsystemet
-git clone https://github.com/soms666/nervsystemet.git "$REPO"
-rsync -a --delete --exclude '.git' --exclude 'preview-*' ./hastens-nervsystem/ "$REPO/"
-cd "$REPO" && git add -A && git commit -m "…" && git push origin main
+cd /Users/sssrqs/GIT/private/nervsystemet
+git add -A && git commit -m "…" && git push origin main
 ```
 
-Obs: workspace-repot `IaC-oas-cacheloader` är **inte** samma sak som Pages-repot. Ändringar syns inte live förrän de pushats till `nervsystemet`.
+Detta katalogträd **är** git-repot som pushas till GitHub/Pages. Jobba härifrån.
 
 ---
 
@@ -40,7 +38,7 @@ Obs: workspace-repot `IaC-oas-cacheloader` är **inte** samma sak som Pages-repo
 ## Filstruktur
 
 ```
-hastens-nervsystem/
+nervsystemet/
   index.html          # Shell + paneler (hero, explore, tour, quiz, glossary)
   css/styles.css      # Designsystem + layout
   js/data.js          # Regioner, system, tour-ordning, glossary, overviewNote
@@ -137,11 +135,11 @@ Silhuetten `img/horse-silhouette.jpg` är **1280×720**, häst ungefär bbox x�
 - Bättre mobil-UX för full karta (många labels)  
 - Tillgänglighet: fokusordningar, aria på quiz multi  
 - Synka alltid lokal `hastens-nervsystem/` → `nervsystemet` vid release  
-- Eventuellt flytta appen till eget git-repo (nu lever källan i ett IaC-workspace)
+- Appen ligger redan i eget repo under `/Users/sssrqs/GIT/private/nervsystemet`
 
 ## Undvik
 
-- Att committa/pusha till Scania IaC-repot av misstag som om det vore appen  
+- Att jobba kvar i Scania `IaC-oas-cacheloader` — appen ska ligga under `private/nervsystemet`  
 - Att återinföra barnslig maskot utan att fråga  
 - Att hårdkoda quiz-längd `8` — allt ska läsa `questions.length`  
 - Duplicerade region-`id` i `data.js` (har hänt med `parasympatikus` tidigare)
