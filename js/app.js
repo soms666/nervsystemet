@@ -283,19 +283,16 @@
   function mountHorseArt() {
     const sil = document.getElementById("horseSilhouette");
     const spine = document.getElementById("spinePath");
-    const hero = document.getElementById("heroHorse");
     if (sil) sil.innerHTML = horse.silhouette();
     if (spine) spine.setAttribute("d", horse.spinePath);
-    if (hero) hero.innerHTML = horse.heroMarkup();
 
-    const exploreHint = document.querySelector(".system-rail h2");
-    if (exploreHint && data.overviewNote) {
+    const rail = document.querySelector(".system-rail");
+    const hint = document.querySelector(".rail-hint");
+    if (rail && hint && data.overviewNote && !rail.querySelector(".rail-overview")) {
       const note = document.createElement("p");
       note.className = "rail-overview";
       note.textContent = data.overviewNote;
-      const rail = document.querySelector(".system-rail");
-      const hint = document.querySelector(".rail-hint");
-      if (rail && hint) rail.insertBefore(note, hint);
+      rail.insertBefore(note, hint);
     }
   }
 
